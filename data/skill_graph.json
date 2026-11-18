@@ -1,0 +1,36 @@
+{
+  "version": "0.1.0",
+  "description": "Foundational literacy (Urdu) and numeracy skill graph for Classes 1-5, aligned to ASER assessment levels. Edges point from prerequisite to dependent skill.",
+  "domains": {
+    "reading_ur": { "name_en": "Urdu Reading", "name_ur": "اردو پڑھنا" },
+    "numeracy": { "name_en": "Numeracy", "name_ur": "حساب" }
+  },
+  "skills": [
+    { "id": "R1", "domain": "reading_ur", "name_en": "Letter recognition", "name_ur": "حروف کی پہچان", "expected_class": 1, "aser_level": "Letters" },
+    { "id": "R2", "domain": "reading_ur", "name_en": "Simple words", "name_ur": "آسان الفاظ", "expected_class": 1, "aser_level": "Words" },
+    { "id": "R3", "domain": "reading_ur", "name_en": "Simple sentences", "name_ur": "آسان جملے", "expected_class": 1, "aser_level": "Sentences" },
+    { "id": "R4", "domain": "reading_ur", "name_en": "Short paragraph (Class 1 level)", "name_ur": "مختصر پیراگراف", "expected_class": 2, "aser_level": "Sentences" },
+    { "id": "R5", "domain": "reading_ur", "name_en": "Story (Class 2 level)", "name_ur": "کہانی", "expected_class": 2, "aser_level": "Story" },
+    { "id": "R6", "domain": "reading_ur", "name_en": "Reading comprehension", "name_ur": "سمجھ کر پڑھنا", "expected_class": 3, "aser_level": "Story" },
+
+    { "id": "N1", "domain": "numeracy", "name_en": "Number recognition 1-9", "name_ur": "1 سے 9 تک اعداد کی پہچان", "expected_class": 1, "aser_level": "1-9" },
+    { "id": "N2", "domain": "numeracy", "name_en": "Number recognition 10-99", "name_ur": "10 سے 99 تک اعداد کی پہچان", "expected_class": 1, "aser_level": "10-99" },
+    { "id": "N3", "domain": "numeracy", "name_en": "Number recognition 100-999", "name_ur": "100 سے 999 تک اعداد کی پہچان", "expected_class": 2, "aser_level": "100-200" },
+    { "id": "N4", "domain": "numeracy", "name_en": "Addition without carry", "name_ur": "جمع (بغیر حاصل کے)", "expected_class": 1, "aser_level": "Addition" },
+    { "id": "N5", "domain": "numeracy", "name_en": "Addition with carry", "name_ur": "جمع (حاصل کے ساتھ)", "expected_class": 2, "aser_level": "Addition" },
+    { "id": "N6", "domain": "numeracy", "name_en": "Subtraction without borrowing", "name_ur": "تفریق (بغیر ادھار کے)", "expected_class": 2, "aser_level": "Subtraction" },
+    { "id": "N7", "domain": "numeracy", "name_en": "Subtraction with borrowing", "name_ur": "تفریق (ادھار کے ساتھ)", "expected_class": 2, "aser_level": "Subtraction" },
+    { "id": "N8", "domain": "numeracy", "name_en": "Multiplication facts", "name_ur": "ضرب", "expected_class": 3, "aser_level": "Division" },
+    { "id": "N9", "domain": "numeracy", "name_en": "Division (2-digit by 1-digit)", "name_ur": "تقسیم", "expected_class": 3, "aser_level": "Division" },
+    { "id": "N10", "domain": "numeracy", "name_en": "Word problems", "name_ur": "عبارتی سوالات", "expected_class": 3, "aser_level": "Division" }
+  ],
+  "edges": [
+    ["R1", "R2"], ["R2", "R3"], ["R3", "R4"], ["R4", "R5"], ["R5", "R6"],
+    ["N1", "N2"], ["N2", "N3"],
+    ["N2", "N4"], ["N4", "N5"],
+    ["N2", "N6"], ["N6", "N7"], ["N4", "N6"],
+    ["N5", "N8"],
+    ["N8", "N9"], ["N7", "N9"],
+    ["N7", "N10"], ["R3", "N10"]
+  ]
+}

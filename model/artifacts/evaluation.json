@@ -1,0 +1,13 @@
+{
+  "children": 450,
+  "full_test_items": 48,
+  "adaptive_items_mean": 15.8,
+  "adaptive_items_p90": 19,
+  "adaptive_accuracy_vs_truth": 0.979,
+  "full_test_accuracy_vs_truth": 0.968,
+  "root_gap_match_rate": 0.912,
+  "risk_label_rate": 0.696,
+  "risk_auc_skill_graph": 0.751,
+  "risk_auc_total_score_baseline": 0.768,
+  "note": "Pipeline validation on synthetic data. Not a real-world result."
+}

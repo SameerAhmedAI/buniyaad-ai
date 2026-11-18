@@ -1,0 +1,15 @@
+{
+  "name": "Buniyaad AI · بنیاد",
+  "short_name": "بنیاد",
+  "description": "Offline diagnostic and learning system for foundational literacy and numeracy",
+  "lang": "ur",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#1f5f4a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": "0.1.0",
+  "notes": "Common errors per skill. Practice distractors are built from these errors, so a wrong tap tells us WHY the child got it wrong and shows a targeted hint. Review the Urdu with a fluent speaker.",
+  "errors": {
+    "miscount": { "hint_ur": "ایک ایک چیز پر انگلی رکھ کر آہستہ آہستہ گنیں۔", "hint_en": "Count slowly, touching each object once.", "teacher_en": "Practise one-to-one counting with objects." },
+    "digit_reversal": { "hint_ur": "بائیں طرف والا ہندسہ دہائیاں بتاتا ہے اور دائیں طرف والا اکائیاں۔", "hint_en": "The left digit is tens, the right digit is ones.", "teacher_en": "Reverses digits: use bundles of 10 sticks for tens and loose sticks for ones." },
+    "place_value": { "hint_ur": "پہلے سینکڑے، پھر دہائیاں، پھر اکائیاں: ہر ایک کی اپنی جگہ ہے۔", "hint_en": "Hundreds, then tens, then ones: each has its own place.", "teacher_en": "Place-value confusion: practise with hundred/ten/one strips." },
+    "tens_error": { "hint_ur": "اکائیاں اکائیوں سے اور دہائیاں دہائیوں سے جمع کریں۔", "hint_en": "Add ones with ones and tens with tens.", "teacher_en": "Mixes columns: write numbers in a place-value table." },
+    "forgot_carry": { "hint_ur": "اکائیوں کا جواب 10 یا اس سے زیادہ ہو تو 1 دہائی آگے لے جائیں۔", "hint_en": "If the ones add up to 10 or more, carry 1 ten.", "teacher_en": "Forgets to carry: make a bundle of 10 when ones reach 10." },
+    "carry_concat": { "hint_ur": "اکائیوں کا پورا جواب نہ لکھیں۔ صرف اکائی لکھیں اور 1 دہائیوں میں جمع کریں۔", "hint_en": "Write only the ones digit and carry the 1 to the tens.", "teacher_en": "Writes the full ones sum (e.g. 715 for 38+47): model carrying step by step." },
+    "smaller_from_larger": { "hint_ur": "ہمیشہ اوپر والے ہندسے سے نیچے والا گھٹائیں۔ اوپر والا چھوٹا ہو تو ساتھ والی دہائی سے 10 ادھار لیں۔", "hint_en": "Always take the bottom digit from the top. If the top is smaller, borrow 10.", "teacher_en": "Subtracts the smaller digit from the larger: unbundle a ten with sticks." },
+    "added_not_subtracted": { "hint_ur": "نشان دیکھیں: − کا مطلب ہے کم کرنا، جمع کرنا نہیں۔", "hint_en": "Look at the sign: − means take away.", "teacher_en": "Ignores the operation sign: practise reading +, −, ×, ÷." },
+    "added_not_multiplied": { "hint_ur": "× کا مطلب ہے بار بار جمع کرنا۔ 3 × 4 یعنی 4 + 4 + 4۔", "hint_en": "× means repeated addition: 3 × 4 = 4 + 4 + 4.", "teacher_en": "Adds instead of multiplying: use equal rows of objects." },
+    "adjacent_fact": { "hint_ur": "پہاڑا دوبارہ گنیں۔ آپ کا جواب ساتھ والے پہاڑے کا ہے۔", "hint_en": "Count the times table again; your answer is the neighbouring fact.", "teacher_en": "Times-table slip: practise skip counting." },
+    "off_by_one": { "hint_ur": "جواب کو جانچیں: جواب × تقسیم کرنے والا عدد = بڑا عدد۔", "hint_en": "Check: answer × divisor should equal the big number.", "teacher_en": "Near miss in division: check answers with multiplication." },
+    "subtracted_not_divided": { "hint_ur": "÷ کا مطلب ہے برابر بانٹنا، کم کرنا نہیں۔", "hint_en": "÷ means share equally, not take away.", "teacher_en": "Confuses division with subtraction: share objects into equal groups." },
+    "wrong_operation": { "hint_ur": "سوال دوبارہ پڑھیں۔ 'دے دیں'، 'چلے گئے'، 'اڑ گئیں' کا مطلب ہے کم ہونا۔ 'اور' کا مطلب ہے زیادہ ہونا۔", "hint_en": "Re-read: 'gave away', 'left', 'flew away' mean fewer; 'more' means add.", "teacher_en": "Picks the wrong operation in word problems: act the story out with objects." },
+    "similar_letter": { "hint_ur": "حرف کے نقطے غور سے دیکھیں: کتنے نقطے ہیں اور اوپر ہیں یا نیچے؟", "hint_en": "Look at the dots: how many, and above or below?", "teacher_en": "Confuses letters of the same shape: compare them side by side, focus on dots." },
+    "similar_word": { "hint_ur": "لفظ کا پہلا اور آخری حرف غور سے دیکھیں۔", "hint_en": "Look carefully at the first and last letter.", "teacher_en": "Guesses words from shape: sound out letter by letter." },
+    "meaning": { "hint_ur": "پورا جملہ دوبارہ پڑھیں اور سوچیں کون سا لفظ معنی بناتا ہے۔", "hint_en": "Read the whole sentence again: which word makes sense?", "teacher_en": "Decodes but doesn't attend to meaning: ask 'does that make sense?'" },
+    "look_back": { "hint_ur": "کہانی میں واپس جائیں اور وہ جملہ تلاش کریں جس میں جواب ہے۔", "hint_en": "Go back to the text and find the sentence with the answer.", "teacher_en": "Answers from memory or guessing: teach looking back in the text." },
+    "inference": { "hint_ur": "سوچیں: کہانی میں ایسا کیوں ہوا؟ پچھلے جملے دوبارہ پڑھیں۔", "hint_en": "Think: why did this happen? Re-read the sentences before it.", "teacher_en": "Finds facts but not reasons: ask 'why' questions during read-alouds." },
+    "generic": { "hint_ur": "ایک بار پھر غور سے دیکھیں۔ آپ کر سکتے ہیں!", "hint_en": "Look carefully once more. You can do it!", "teacher_en": "" }
+  }
+}

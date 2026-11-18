@@ -1,0 +1,69 @@
+{
+  "version": "0.1.0",
+  "notes": "Seed items, 3 per skill. All items are teacher-administered: the app shows the stimulus, the child responds orally, and the teacher taps correct/incorrect. Expand with gemini/generate_questions.py, then have a fluent Urdu speaker review every generated item before use.",
+  "items": [
+    { "id": "R1-01", "skill_id": "R1", "type": "oral", "instruction_ur": "یہ کون سا حرف ہے؟", "stimulus": "ب", "answer": "بے" },
+    { "id": "R1-02", "skill_id": "R1", "type": "oral", "instruction_ur": "یہ کون سا حرف ہے؟", "stimulus": "س", "answer": "سین" },
+    { "id": "R1-03", "skill_id": "R1", "type": "oral", "instruction_ur": "یہ کون سا حرف ہے؟", "stimulus": "ج", "answer": "جیم" },
+
+    { "id": "R2-01", "skill_id": "R2", "type": "read_aloud", "instruction_ur": "یہ لفظ پڑھیں", "stimulus": "گھر", "answer": "گھر" },
+    { "id": "R2-02", "skill_id": "R2", "type": "read_aloud", "instruction_ur": "یہ لفظ پڑھیں", "stimulus": "کتاب", "answer": "کتاب" },
+    { "id": "R2-03", "skill_id": "R2", "type": "read_aloud", "instruction_ur": "یہ لفظ پڑھیں", "stimulus": "پانی", "answer": "پانی" },
+
+    { "id": "R3-01", "skill_id": "R3", "type": "read_aloud", "instruction_ur": "یہ جملہ پڑھیں", "stimulus": "یہ میرا گھر ہے۔", "answer": "یہ میرا گھر ہے۔" },
+    { "id": "R3-02", "skill_id": "R3", "type": "read_aloud", "instruction_ur": "یہ جملہ پڑھیں", "stimulus": "بلی دودھ پیتی ہے۔", "answer": "بلی دودھ پیتی ہے۔" },
+    { "id": "R3-03", "skill_id": "R3", "type": "read_aloud", "instruction_ur": "یہ جملہ پڑھیں", "stimulus": "احمد اسکول جاتا ہے۔", "answer": "احمد اسکول جاتا ہے۔" },
+
+    { "id": "R4-01", "skill_id": "R4", "type": "read_aloud", "instruction_ur": "یہ پیراگراف پڑھیں", "stimulus": "میرا نام سارہ ہے۔ میں دوسری جماعت میں پڑھتی ہوں۔ میرے اسکول میں ایک بڑا باغ ہے۔ ہم وہاں کھیلتے ہیں۔", "answer": "" },
+    { "id": "R4-02", "skill_id": "R4", "type": "read_aloud", "instruction_ur": "یہ پیراگراف پڑھیں", "stimulus": "آج بارش ہو رہی ہے۔ علی نے چھتری لی۔ وہ بازار گیا۔ اس نے آم خریدے۔", "answer": "" },
+    { "id": "R4-03", "skill_id": "R4", "type": "read_aloud", "instruction_ur": "یہ پیراگراف پڑھیں", "stimulus": "ہمارے گھر میں ایک گائے ہے۔ وہ سفید رنگ کی ہے۔ امی اس کا دودھ نکالتی ہیں۔ ہم روز دودھ پیتے ہیں۔", "answer": "" },
+
+    { "id": "R5-01", "skill_id": "R5", "type": "read_aloud", "instruction_ur": "یہ کہانی پڑھیں", "stimulus": "ایک دن زینب اپنی نانی کے گھر گئی۔ نانی کا گھر گاؤں میں تھا۔ وہاں بہت سے درخت تھے۔ زینب نے ایک چھوٹا سا پرندہ دیکھا۔ پرندہ زمین پر گرا ہوا تھا۔ زینب نے اسے اٹھایا اور پانی پلایا۔ تھوڑی دیر بعد پرندہ اڑ گیا۔ زینب بہت خوش ہوئی۔", "answer": "" },
+    { "id": "R5-02", "skill_id": "R5", "type": "read_aloud", "instruction_ur": "یہ کہانی پڑھیں", "stimulus": "حامد کو پتنگ اڑانا پسند تھا۔ ایک دن اس کی پتنگ درخت میں پھنس گئی۔ حامد رونے لگا۔ اس کا دوست بلال آیا۔ بلال نے ایک لمبی لکڑی لی۔ دونوں نے مل کر پتنگ نکالی۔ حامد نے بلال کا شکریہ ادا کیا۔ پھر دونوں نے مل کر پتنگ اڑائی۔", "answer": "" },
+    { "id": "R5-03", "skill_id": "R5", "type": "read_aloud", "instruction_ur": "یہ کہانی پڑھیں", "stimulus": "فاطمہ کی ایک بلی تھی۔ بلی کا نام منو تھا۔ ایک دن منو گم ہو گئی۔ فاطمہ نے اسے ہر جگہ ڈھونڈا۔ شام کو منو الماری میں سوئی ہوئی ملی۔ فاطمہ ہنس پڑی۔ اس نے منو کو دودھ دیا۔ منو نے خوشی سے دودھ پیا۔", "answer": "" },
+
+    { "id": "R6-01", "skill_id": "R6", "type": "oral", "instruction_ur": "کہانی پڑھ کر جواب دیں: زینب نے پرندے کے لیے کیا کیا؟", "stimulus_ref": "R5-01", "stimulus": "زینب نے پرندے کے لیے کیا کیا؟", "answer": "اسے اٹھایا اور پانی پلایا" },
+    { "id": "R6-02", "skill_id": "R6", "type": "oral", "instruction_ur": "کہانی پڑھ کر جواب دیں: پتنگ کس نے نکالی؟", "stimulus_ref": "R5-02", "stimulus": "پتنگ کس نے نکالی؟", "answer": "حامد اور بلال نے مل کر" },
+    { "id": "R6-03", "skill_id": "R6", "type": "oral", "instruction_ur": "کہانی پڑھ کر جواب دیں: منو کہاں ملی؟", "stimulus_ref": "R5-03", "stimulus": "منو کہاں ملی؟", "answer": "الماری میں" },
+
+    { "id": "N1-01", "skill_id": "N1", "type": "oral", "instruction_ur": "یہ کون سا عدد ہے؟", "stimulus": "7", "answer": "7" },
+    { "id": "N1-02", "skill_id": "N1", "type": "oral", "instruction_ur": "یہ کون سا عدد ہے؟", "stimulus": "4", "answer": "4" },
+    { "id": "N1-03", "skill_id": "N1", "type": "oral", "instruction_ur": "یہ کون سا عدد ہے؟", "stimulus": "9", "answer": "9" },
+
+    { "id": "N2-01", "skill_id": "N2", "type": "oral", "instruction_ur": "یہ کون سا عدد ہے؟", "stimulus": "47", "answer": "47" },
+    { "id": "N2-02", "skill_id": "N2", "type": "oral", "instruction_ur": "یہ کون سا عدد ہے؟", "stimulus": "83", "answer": "83" },
+    { "id": "N2-03", "skill_id": "N2", "type": "oral", "instruction_ur": "یہ کون سا عدد ہے؟", "stimulus": "29", "answer": "29" },
+
+    { "id": "N3-01", "skill_id": "N3", "type": "oral", "instruction_ur": "یہ کون سا عدد ہے؟", "stimulus": "352", "answer": "352" },
+    { "id": "N3-02", "skill_id": "N3", "type": "oral", "instruction_ur": "یہ کون سا عدد ہے؟", "stimulus": "718", "answer": "718" },
+    { "id": "N3-03", "skill_id": "N3", "type": "oral", "instruction_ur": "یہ کون سا عدد ہے؟", "stimulus": "106", "answer": "106" },
+
+    { "id": "N4-01", "skill_id": "N4", "type": "numeric", "instruction_ur": "جمع کریں", "stimulus": "23 + 14", "answer": "37" },
+    { "id": "N4-02", "skill_id": "N4", "type": "numeric", "instruction_ur": "جمع کریں", "stimulus": "41 + 35", "answer": "76" },
+    { "id": "N4-03", "skill_id": "N4", "type": "numeric", "instruction_ur": "جمع کریں", "stimulus": "52 + 26", "answer": "78" },
+
+    { "id": "N5-01", "skill_id": "N5", "type": "numeric", "instruction_ur": "جمع کریں", "stimulus": "38 + 47", "answer": "85" },
+    { "id": "N5-02", "skill_id": "N5", "type": "numeric", "instruction_ur": "جمع کریں", "stimulus": "56 + 29", "answer": "85" },
+    { "id": "N5-03", "skill_id": "N5", "type": "numeric", "instruction_ur": "جمع کریں", "stimulus": "67 + 18", "answer": "85" },
+
+    { "id": "N6-01", "skill_id": "N6", "type": "numeric", "instruction_ur": "تفریق کریں", "stimulus": "58 - 23", "answer": "35" },
+    { "id": "N6-02", "skill_id": "N6", "type": "numeric", "instruction_ur": "تفریق کریں", "stimulus": "79 - 45", "answer": "34" },
+    { "id": "N6-03", "skill_id": "N6", "type": "numeric", "instruction_ur": "تفریق کریں", "stimulus": "86 - 32", "answer": "54" },
+
+    { "id": "N7-01", "skill_id": "N7", "type": "numeric", "instruction_ur": "تفریق کریں", "stimulus": "62 - 37", "answer": "25" },
+    { "id": "N7-02", "skill_id": "N7", "type": "numeric", "instruction_ur": "تفریق کریں", "stimulus": "84 - 49", "answer": "35" },
+    { "id": "N7-03", "skill_id": "N7", "type": "numeric", "instruction_ur": "تفریق کریں", "stimulus": "71 - 28", "answer": "43" },
+
+    { "id": "N8-01", "skill_id": "N8", "type": "numeric", "instruction_ur": "ضرب کریں", "stimulus": "6 × 7", "answer": "42" },
+    { "id": "N8-02", "skill_id": "N8", "type": "numeric", "instruction_ur": "ضرب کریں", "stimulus": "8 × 4", "answer": "32" },
+    { "id": "N8-03", "skill_id": "N8", "type": "numeric", "instruction_ur": "ضرب کریں", "stimulus": "9 × 3", "answer": "27" },
+
+    { "id": "N9-01", "skill_id": "N9", "type": "numeric", "instruction_ur": "تقسیم کریں", "stimulus": "84 ÷ 4", "answer": "21" },
+    { "id": "N9-02", "skill_id": "N9", "type": "numeric", "instruction_ur": "تقسیم کریں", "stimulus": "96 ÷ 3", "answer": "32" },
+    { "id": "N9-03", "skill_id": "N9", "type": "numeric", "instruction_ur": "تقسیم کریں", "stimulus": "75 ÷ 5", "answer": "15" },
+
+    { "id": "N10-01", "skill_id": "N10", "type": "numeric", "instruction_ur": "سوال پڑھ کر جواب دیں", "stimulus": "علی کے پاس 25 ٹافیاں ہیں۔ اس نے 9 ٹافیاں اپنی بہن کو دے دیں۔ اب علی کے پاس کتنی ٹافیاں ہیں؟", "answer": "16" },
+    { "id": "N10-02", "skill_id": "N10", "type": "numeric", "instruction_ur": "سوال پڑھ کر جواب دیں", "stimulus": "ایک کلاس میں 32 بچے ہیں۔ 14 بچے گھر چلے گئے۔ کلاس میں کتنے بچے رہ گئے؟", "answer": "18" },
+    { "id": "N10-03", "skill_id": "N10", "type": "numeric", "instruction_ur": "سوال پڑھ کر جواب دیں", "stimulus": "سارہ نے 50 روپے کی کتاب خریدی۔ اس کے پاس 73 روپے تھے۔ اب اس کے پاس کتنے روپے بچے؟", "answer": "23" }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "N1": {
+    "p_init": 0.7277,
+    "p_learn": 0.0898,
+    "p_slip": 0.0818,
+    "p_guess": 0.1431,
+    "neg_log_likelihood": 1587.3,
+    "n_sequences": 450
+  },
+  "N10": {
+    "p_init": 0.0948,
+    "p_learn": 0.0446,
+    "p_slip": 0.0803,
+    "p_guess": 0.1245,
+    "neg_log_likelihood": 1734.33,
+    "n_sequences": 450
+  },
+  "N2": {
+    "p_init": 0.6096,
+    "p_learn": 0.0537,
+    "p_slip": 0.0824,
+    "p_guess": 0.1102,
+    "neg_log_likelihood": 1602.52,
+    "n_sequences": 450
+  },
+  "N3": {
+    "p_init": 0.4697,
+    "p_learn": 0.0729,
+    "p_slip": 0.0754,
+    "p_guess": 0.1087,
+    "neg_log_likelihood": 1643.57,
+    "n_sequences": 450
+  },
+  "N4": {
+    "p_init": 0.4554,
+    "p_learn": 0.0613,
+    "p_slip": 0.0749,
+    "p_guess": 0.1153,
+    "neg_log_likelihood": 1660.59,
+    "n_sequences": 450
+  },
+  "N5": {
+    "p_init": 0.3298,
+    "p_learn": 0.0585,
+    "p_slip": 0.0948,
+    "p_guess": 0.1071,
+    "neg_log_likelihood": 1722.91,
+    "n_sequences": 450
+  },
+  "N6": {
+    "p_init": 0.3328,
+    "p_learn": 0.0682,
+    "p_slip": 0.0713,
+    "p_guess": 0.1096,
+    "neg_log_likelihood": 1669.38,
+    "n_sequences": 450
+  },
+  "N7": {
+    "p_init": 0.2269,
+    "p_learn": 0.0578,
+    "p_slip": 0.075,
+    "p_guess": 0.1355,
+    "neg_log_likelihood": 1823.1,
+    "n_sequences": 450
+  },
+  "N8": {
+    "p_init": 0.2358,
+    "p_learn": 0.0557,
+    "p_slip": 0.0748,
+    "p_guess": 0.1147,
+    "neg_log_likelihood": 1705.4,
+    "n_sequences": 450
+  },
+  "N9": {
+    "p_init": 0.1202,
+    "p_learn": 0.0528,
+    "p_slip": 0.0945,
+    "p_guess": 0.1306,
+    "neg_log_likelihood": 1810.01,
+    "n_sequences": 450
+  },
+  "R1": {
+    "p_init": 0.7385,
+    "p_learn": 0.1074,
+    "p_slip": 0.0843,
+    "p_guess": 0.116,
+    "neg_log_likelihood": 1547.6,
+    "n_sequences": 450
+  },
+  "R2": {
+    "p_init": 0.579,
+    "p_learn": 0.0852,
+    "p_slip": 0.0881,
+    "p_guess": 0.1207,
+    "neg_log_likelihood": 1700.37,
+    "n_sequences": 450
+  },
+  "R3": {
+    "p_init": 0.4848,
+    "p_learn": 0.072,
+    "p_slip": 0.085,
+    "p_guess": 0.1108,
+    "neg_log_likelihood": 1687.03,
+    "n_sequences": 450
+  },
+  "R4": {
+    "p_init": 0.3565,
+    "p_learn": 0.0707,
+    "p_slip": 0.0811,
+    "p_guess": 0.1168,
+    "neg_log_likelihood": 1741.15,
+    "n_sequences": 450
+  },
+  "R5": {
+    "p_init": 0.2399,
+    "p_learn": 0.0665,
+    "p_slip": 0.0733,
+    "p_guess": 0.1155,
+    "neg_log_likelihood": 1720.06,
+    "n_sequences": 450
+  },
+  "R6": {
+    "p_init": 0.1685,
+    "p_learn": 0.0495,
+    "p_slip": 0.0782,
+    "p_guess": 0.1229,
+    "neg_log_likelihood": 1747.75,
+    "n_sequences": 450
+  }
+}
