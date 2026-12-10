@@ -2,17 +2,6 @@
 
 Buniyaad is an offline, **Urdu-first Progressive Web App** for primary schools in Pakistan that finds each child's foundational gaps in **Urdu reading** and **maths** in about 10 minutes, groups the class by what each child needs, and then teaches to the gap with **lesson cards**, **mistake-specific practice hints**, **mastery checks**, and **spaced review**. Everything core runs on a single phone with no internet; **Google Gemini** adds optional features (read-aloud scoring, activities, progress notes, stories) when a connection is available. *"Buniyaad" (بنیاد) means "foundation" in Urdu.*
 
-
-## ❗ The Problem
-
-Pakistan has largely solved getting children into school, but not getting them to learn:
-
-- More than **90%** of children aged 6-16 are enrolled (ASER Pakistan 2025).
-- Only **7%** of Class 3 children can read a simple Urdu or Sindhi story, and only **8%** can do division (ASER Pakistan 2025).
-- **77%** of 10-year-olds cannot read and understand a simple text (Pakistan Institute of Education, *Public Financing in Education 2025-26*).
-
-Teachers teach the textbook for the grade, not the child's actual level, because they have no fast way to find out which child is missing which skill. Gaps compound every year. Buniyaad finds the exact gap and teaches to it.
-
 ---
 
 ## 🏗️ System Architecture & Workflow
@@ -243,107 +232,90 @@ Open [http://localhost:8000/app/](http://localhost:8000/app/) in your browser. I
 ### Offline Use
 Open the app once while connected so it is cached. After that, the diagnostic, practice, dashboards, groups, and lesson cards work with Wi-Fi off. Offline caching on a phone requires HTTPS (or `localhost`).
 
----
+### Rebuild Commands
 
-## ✨ Learning System
+| **Command** | **What it does** |
+| :--- | :--- |
+| `python -m data.generate_synthetic` | Simulated children → `data/synthetic/` |
+| `python -m model.bkt` | Fit BKT → `model/artifacts/bkt_params.json` |
+| `python -m model.evaluate` | Metrics → `model/artifacts/evaluation.json` |
+| `python -m model.demo_class` | Demo class → `app/data/demo_class.json` |
+| `python -m model.bundle` | Offline bundle → `app/data/bundle.json` (rerun after editing anything in `data/`) |
 
-- **Generated exercises:** numeracy templates produce unlimited exercises for the child's current skill; reading uses letters, words, cloze sentences, paragraphs and stories from `data/reading_pool.json`.
-- **Mistake-specific hints:** every wrong option carries one of 19 error types from `data/error_catalog.json` (e.g. `forgot_carry`: 38 + 47 = 75), so a wrong tap shows a hint for that exact mistake, in Urdu and English.
-- **Decodable reading:** word practice prefers words built from letters the child already knows; words misread aloud come back first.
-- **Mastery:** 8-question practice sessions → mastery check (5 questions, no hints, 4 correct to pass) → next skill unlocked.
-- **Spaced review:** mastered skills return after 1, 3, 7, 14 and 30 days; 2 failed reviews mean the skill is re-learned.
-- **Lesson cards:** 16 cards (`data/lesson_cards.json`) for group teaching: objects → pictures → symbols → quick check.
-
----
-
-## 🤖 Gemini AI Features (Optional)
-
-| Feature | Where in the app | Endpoint | Without Gemini |
-| :--- | :--- | :--- | :--- |
-| Read-aloud scoring | 🎤 on story-reading items | `POST /ai/reading-score` | Listener marks ✓/✗ |
-| Group activities | Group page → *Generate activities* | `POST /ai/recommendations` | Built-in offline activities |
-| Parent & teacher notes | Child page → *For parents* / *For teacher* | `POST /ai/summary` | Hidden |
-| New reading stories | Settings → *Generate a story* | `POST /ai/story` | Hidden |
-
-Code path: `app/js/features/ai.js` → `api/main.py` → `gemini/services.py` → `gemini/client.py`. AI stories reach children only after the teacher approves them. Audio goes to Gemini only when the teacher records it.
-
----
-
-## 🔌 API Reference
-
-Base URL `http://localhost:8000` · interactive docs at `/docs`.
-
-| Method | Endpoint | Needs Gemini | Purpose |
-| :--- | :--- | :--- | :--- |
-| GET | `/health` | No | Status and Gemini configuration |
-| GET | `/skills` | No | The skill graph |
-| GET | `/items` | No | All diagnostic items |
-| GET | `/bundle` | No | Everything the offline app needs |
-| POST | `/diagnose/next` | No | Send answers so far, get the next item or the final result |
-| POST | `/groups` | No | Diagnose a class from recorded answers and group by earliest gap |
-| POST | `/practice/session` | No | Practice session or mastery check (same seed = same items as the app) |
-| POST | `/practice/finish` | No | Update mastery after a practice session |
-| POST | `/practice/check` | No | Score a mastery check (pass = 4 of 5) |
-| GET | `/lesson-card/{skill_id}` | No | Lesson card for a skill |
-| POST | `/ai/recommendations` | Optional | Activities for a group's skill |
-| POST | `/ai/summary` | Yes | Progress note for a teacher or parent |
-| POST | `/ai/story` | Yes | New leveled reading story with questions |
-| POST | `/ai/reading-score` | Yes | Score a recording of a child reading aloud |
-
+### Running the Tests
 ```bash
-curl -X POST localhost:8000/diagnose/next -H "Content-Type: application/json" \
-  -d '{"child_class": 3, "responses": [{"item_id": "N4-01", "correct": true}]}'
+# Parity tests (Node 18+)
+python -m tests.test_parity
+python -m tests.test_practice_parity
+
+# Browser tests (pip install playwright && playwright install chromium)
+uvicorn api.main:app --port 8000
+python -m tests.e2e_app
+python -m tests.e2e_roles
+
+# AI test against canned responses (no key, no network)
+GEMINI_FAKE=1 uvicorn api.main:app --port 8000      # Windows cmd: set GEMINI_FAKE=1 && uvicorn api.main:app --port 8000
+python -m tests.e2e_ai
 ```
 
 ---
 
-## 🧪 Testing
+## 📡 API Endpoint Reference
 
-| Suite | Command | Checks |
-| :--- | :--- | :--- |
-| Diagnostic parity | `python -m tests.test_parity` | JS adaptive test and grouping match Python |
-| Practice parity | `python -m tests.test_practice_parity` | JS generates identical exercises and mastery decisions |
-| App (browser) | `python -m tests.e2e_app` | Diagnostic, dashboard, learning loop, English mode, demo, offline reload |
-| Roles (browser) | `python -m tests.e2e_roles` | Teacher/student dashboards, PIN, assign retest → notification → done |
-| AI (browser) | `python -m tests.e2e_ai` | Read-aloud scoring, AI activities, parent note, story approval |
+The server is optional at runtime. It serves the app, exposes the engine over HTTP, and is the only component that talks to Gemini. No endpoint requires authentication.
 
-Browser tests need the server running (`uvicorn api.main:app --port 8000`) and Playwright (`pip install playwright && playwright install chromium`). Run the AI test against `GEMINI_FAKE=1 uvicorn api.main:app --port 8000`.
+### Core (`no Gemini needed`)
+| HTTP Method | Endpoint | Access Level | Description |
+| :--- | :--- | :--- | :--- |
+| **GET** | `/health` | Public | Status, Gemini configured, fake mode, model name |
+| **GET** | `/skills` | Public | Fetch the skill graph |
+| **GET** | `/items` | Public | Fetch all diagnostic items |
+| **GET** | `/bundle` | Public | Everything the offline app needs |
+| **POST** | `/diagnose/next` | Public | Send answers so far, get the next item or the final result |
+| **POST** | `/groups` | Public | Diagnose a class from recorded answers and group by earliest gap |
+| **POST** | `/practice/session` | Public | Generate a practice session or mastery check (same seed = same items as the app) |
+| **POST** | `/practice/finish` | Public | Update mastery after a practice session |
+| **POST** | `/practice/check` | Public | Score a mastery check |
+| **GET** | `/lesson-card/{skill_id}` | Public | Fetch the lesson card for a skill |
 
----
+### AI (`Gemini`)
+| HTTP Method | Endpoint | Access Level | Description |
+| :--- | :--- | :--- | :--- |
+| **POST** | `/ai/recommendations` | Public | 3 activities for a group's skill (offline fallback without a key) |
+| **POST** | `/ai/summary` | Public | Progress note for a teacher or parent |
+| **POST** | `/ai/story` | Public | New leveled Urdu reading story with questions |
+| **POST** | `/ai/reading-score` | Public | Score an audio recording of a child reading aloud (multipart upload) |
 
-## 🩺 Troubleshooting
+### Example Requests
+```bash
+# Next diagnostic item
+curl -X POST localhost:8000/diagnose/next -H "Content-Type: application/json" \
+  -d '{"child_class": 3, "responses": [{"item_id": "N4-01", "correct": true}]}'
 
-| Problem | Fix |
-| :--- | :--- |
-| `'python' is not recognized` | Install Python from python.org and tick *Add Python to PATH* |
-| `uvicorn` not recognized | Use `python -m uvicorn api.main:app --port 8000` |
-| No AI buttons (top bar shows **● Online**) | Put a real key in `.env` and restart the server |
-| Old version still showing | Hard refresh once (Ctrl+Shift+R) |
-| Edited content doesn't appear | Run `python -m model.bundle`, then refresh |
-| Offline doesn't work on a phone | Offline caching needs HTTPS; demo on the laptop |
-
----
-
-## ⚠️ Limitations
-
-- Validated on **simulated** children only; real learning impact needs a pilot.
-- Urdu content should be reviewed by a fluent speaker and a primary teacher before use with children.
-- Gemini features were tested with canned responses, not yet end to end with a real key.
-- Records and notifications live on one device; syncing across devices needs a server.
-
----
-
-## 🗺️ Roadmap
-
-1. **Pilot** with 2 schools through an NGO partner (baseline → 8 weeks → follow-up, with consent).
-2. **Content:** expert review, English and Sindhi tracks, native-speaker audio, pictures for early reading.
-3. **Home channel:** weekly WhatsApp voice notes for parents.
-4. **Grades 6-10** skills, then the same engine at university level using OBE course data.
-
-See `docs/ROADMAP.md`, plus `docs/DEMO.md` for the 3-minute demo and `docs/PITCH.md` for the pitch outline.
+# Practice session for subtraction with borrowing
+curl -X POST localhost:8000/practice/session -H "Content-Type: application/json" \
+  -d '{"skill_id": "N7", "seed": 42, "mode": "practice", "review_skills": ["N2"]}'
+```
 
 ---
 
-## 🙏 Acknowledgements
+## 🔒 Security Best Practices Implemented
+- **API Key Isolation:** The Gemini key lives in the server's `.env` (gitignored) and never reaches the browser; all Gemini calls go through the FastAPI server.
+- **On-Device Data:** Children's records are stored in the browser's IndexedDB on that device only, with no server-side student database.
+- **Role Guard:** Students are redirected to `#/me` from any route other than their own diagnostic and practice pages, and an optional teacher PIN protects the teacher area. *This is a client-side classroom control, not hardened authentication.*
+- **Teacher Review of AI Content:** AI-generated stories reach children only after the teacher approves them.
+- **Controlled Audio Upload:** Audio is sent to Gemini only when the teacher records it.
 
-**ASER Pakistan** for the learning-level framework, **Teaching at the Right Level** for grouping by level, and the **Pakistan Institute of Education** for learning-poverty figures.
+---
+
+
+## 👤 Author
+
+**Sameer Ahmed** — BSAI student at SZABIST Karachi (2023–2027).
+
+- **GitHub:** [SameerAhmedAI](https://github.com/SameerAhmedAI)
+- **LinkedIn:** [sameer-ahmed-ai](https://linkedin.com/in/sameer-ahmed-ai)
+- **Portfolio:** [sameerahmed.me](https://sameerahmed.me)
+- **Email:** [sameerahmedrahi@gmail.com](mailto:sameerahmedrahi@gmail.com)
+
+---
