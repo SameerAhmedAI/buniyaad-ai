@@ -1,11 +1,12 @@
 // Minimal IndexedDB wrapper. All data stays on the teacher's device.
 
 const DB_NAME = "buniyaad";
-const DB_VERSION = 1;
+const DB_VERSION = 2; // v2 adds "assignments" (teacher -> student tasks)
 const STORES = {
   children: { keyPath: "id" },
   diagnostics: { keyPath: "id", index: "childId" },
   practice: { keyPath: "id", index: "childId" },
+  assignments: { keyPath: "id", index: "childId" },
   meta: { keyPath: "key" },
 };
 

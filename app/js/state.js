@@ -10,6 +10,9 @@ export const state = {
   online: false,
   gemini: false,
   geminiFake: false,
+  lang: "en",
+  role: null, // "teacher" | "student"
+  studentId: null,
   apiBase: "",
 };
 

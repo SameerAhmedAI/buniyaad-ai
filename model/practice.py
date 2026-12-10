@@ -109,10 +109,13 @@ def _num_fill(answer, distractors):
     return out
 
 
-def _mcq(skill, prompt, stimulus, answer, distractors, rng, dir_="rtl", helper=None, text=None):
+def _mcq(skill, prompt, stimulus, answer, distractors, rng, dir_="rtl", helper=None, text=None, en=None):
+    """en: optional dict with English versions: prompt, helper, stimulus."""
+    en = en or {}
     return {
         "skill_id": skill, "kind": "mcq", "prompt_ur": prompt, "helper_ur": helper, "text": text,
         "stimulus": stimulus, "dir": dir_, "answer": str(answer),
+        "prompt_en": en.get("prompt"), "helper_en": en.get("helper"), "stimulus_en": en.get("stimulus"),
         "options": _options(rng, answer, distractors),
     }
 
@@ -121,28 +124,30 @@ def gen_numeracy(skill, rng, pool):
     if skill == "N1":
         k = rng.randint(1, 9)
         d = _num_fill(k, [(k + 1, "miscount"), (k - 1, "miscount")])
-        return _mcq(skill, "کتنے نقطے ہیں؟", " ".join(["●"] * k), k, d, rng, "ltr")
+        return _mcq(skill, "کتنے نقطے ہیں؟", " ".join(["●"] * k), k, d, rng, "ltr", en={"prompt": "How many dots?"})
     if skill == "N2":
         t, o = rng.randint(1, 9), rng.randint(1, 9)
         if o == t:
             o = o % 9 + 1
         ans = 10 * t + o
         d = _num_fill(ans, [(10 * o + t, "digit_reversal"), (t + o, "place_value")])
-        return _mcq(skill, "یہ کون سا عدد ہے؟", f"{t} دہائیاں اور {o} اکائیاں", ans, d, rng)
+        return _mcq(skill, "یہ کون سا عدد ہے؟", f"{t} دہائیاں اور {o} اکائیاں", ans, d, rng,
+                    en={"prompt": "Which number is this?", "stimulus": f"{t} tens and {o} ones"})
     if skill == "N3":
         h, t, o = rng.randint(1, 9), rng.randint(0, 9), rng.randint(1, 9)
         if o == h:
             o = o % 9 + 1
         ans = 100 * h + 10 * t + o
         d = _num_fill(ans, [(100 * o + 10 * t + h, "place_value"), (100 * h + 10 * o + t, "place_value")])
-        return _mcq(skill, "یہ کون سا عدد ہے؟", f"{h} سینکڑے، {t} دہائیاں، {o} اکائیاں", ans, d, rng)
+        return _mcq(skill, "یہ کون سا عدد ہے؟", f"{h} سینکڑے، {t} دہائیاں، {o} اکائیاں", ans, d, rng,
+                    en={"prompt": "Which number is this?", "stimulus": f"{h} hundreds, {t} tens, {o} ones"})
     if skill == "N4":
         a1, a0 = rng.randint(1, 8), rng.randint(0, 8)
         b1, b0 = rng.randint(1, 9 - a1), rng.randint(0, 9 - a0)
         a, b = 10 * a1 + a0, 10 * b1 + b0
         ans = a + b
         d = _num_fill(ans, [(ans + 10, "tens_error"), (ans - 10, "tens_error")])
-        return _mcq(skill, "جمع کریں", f"{a} + {b}", ans, d, rng, "ltr")
+        return _mcq(skill, "جمع کریں", f"{a} + {b}", ans, d, rng, "ltr", en={"prompt": "Add"})
     if skill == "N5":
         a0 = rng.randint(2, 9)
         b0 = rng.randint(10 - a0, 9)
@@ -153,14 +158,14 @@ def gen_numeracy(skill, rng, pool):
         forgot = (a1 + b1) * 10 + (a0 + b0 - 10)
         concat = int(f"{a1 + b1}{a0 + b0}")
         d = _num_fill(ans, [(forgot, "forgot_carry"), (concat, "carry_concat")])
-        return _mcq(skill, "جمع کریں", f"{a} + {b}", ans, d, rng, "ltr")
+        return _mcq(skill, "جمع کریں", f"{a} + {b}", ans, d, rng, "ltr", en={"prompt": "Add"})
     if skill == "N6":
         a1, a0 = rng.randint(2, 9), rng.randint(1, 9)
         b1, b0 = rng.randint(1, a1 - 1), rng.randint(0, a0)
         a, b = 10 * a1 + a0, 10 * b1 + b0
         ans = a - b
         d = _num_fill(ans, [(a + b, "added_not_subtracted"), (ans + 10, "tens_error")])
-        return _mcq(skill, "تفریق کریں", f"{a} - {b}", ans, d, rng, "ltr")
+        return _mcq(skill, "تفریق کریں", f"{a} - {b}", ans, d, rng, "ltr", en={"prompt": "Subtract"})
     if skill == "N7":
         a1, a0 = rng.randint(3, 9), rng.randint(0, 8)
         b0 = rng.randint(a0 + 1, 9)
@@ -169,18 +174,18 @@ def gen_numeracy(skill, rng, pool):
         ans = a - b
         smaller = (a1 - b1) * 10 + (b0 - a0)
         d = _num_fill(ans, [(smaller, "smaller_from_larger"), (a + b, "added_not_subtracted")])
-        return _mcq(skill, "تفریق کریں", f"{a} - {b}", ans, d, rng, "ltr")
+        return _mcq(skill, "تفریق کریں", f"{a} - {b}", ans, d, rng, "ltr", en={"prompt": "Subtract"})
     if skill == "N8":
         x, y = rng.randint(2, 9), rng.randint(2, 9)
         ans = x * y
         d = _num_fill(ans, [(x * (y + 1), "adjacent_fact"), (x + y, "added_not_multiplied")])
-        return _mcq(skill, "ضرب کریں", f"{x} × {y}", ans, d, rng, "ltr")
+        return _mcq(skill, "ضرب کریں", f"{x} × {y}", ans, d, rng, "ltr", en={"prompt": "Multiply"})
     if skill == "N9":
         dv = rng.randint(2, 9)
         q = rng.randint(max(2, math.ceil(10 / dv)), 99 // dv)
         n = dv * q
         d = _num_fill(q, [(q + 1, "off_by_one"), (n - dv, "subtracted_not_divided")])
-        return _mcq(skill, "تقسیم کریں", f"{n} ÷ {dv}", q, d, rng, "ltr")
+        return _mcq(skill, "تقسیم کریں", f"{n} ÷ {dv}", q, d, rng, "ltr", en={"prompt": "Divide"})
     if skill == "N10":
         tpl = rng.choice(pool["word_problems"])
         name = rng.choice(pool["names"])
@@ -196,7 +201,7 @@ def gen_numeracy(skill, rng, pool):
             ans = a + b
             d = _num_fill(ans, [(abs(a - b), "wrong_operation"), (ans + 10, "tens_error")])
         text = tpl["template"].replace("{name}", name).replace("{a}", str(a)).replace("{b}", str(b)).replace("{obj}", tpl["obj"])
-        return _mcq(skill, "سوال پڑھ کر جواب چنیں", text, ans, d, rng)
+        return _mcq(skill, "سوال پڑھ کر جواب چنیں", text, ans, d, rng, en={"prompt": "Read the problem and choose the answer"})
     raise KeyError(skill)
 
 
@@ -212,7 +217,8 @@ def gen_reading(skill, rng, pool, known_letters, focus_words=()):
         others = [l for l in order if l not in group]
         d = [(l, "similar_letter") for l in rng.shuffle(similar)] + [(l, "generic") for l in rng.shuffle(others)[:2]]
         return _mcq(skill, "مددگار جو حرف بولے، وہ حرف چنیں", "", target, d, rng,
-                    helper=f"حرف کا نام بولیں: «{names[target]}»")
+                    helper=f"حرف کا نام بولیں: «{names[target]}»",
+                    en={"prompt": "Choose the letter the helper says", "helper": f"Say the letter name: «{names[target]}»"})
     if skill == "R2":
         words = pool["words"]
         known = set(known_letters)
@@ -225,28 +231,34 @@ def gen_reading(skill, rng, pool, known_letters, focus_words=()):
         others = [w for w in words if w != target and w not in similar]
         d = [(w, "similar_word") for w in rng.shuffle(similar)[:2]] + [(w, "generic") for w in rng.shuffle(others)[:2]]
         return _mcq(skill, "مددگار جو لفظ بولے، وہ لفظ چنیں", "", target, d, rng,
-                    helper=f"یہ لفظ بولیں: «{target}»")
+                    helper=f"یہ لفظ بولیں: «{target}»",
+                    en={"prompt": "Choose the word the helper says", "helper": f"Say this word: «{target}»"})
     if skill == "R3":
         c = rng.choice(pool["cloze"])
-        return _mcq(skill, "خالی جگہ کے لیے صحیح لفظ چنیں", c["sentence"], c["answer"], [(x, "meaning") for x in c["distractors"]], rng)
+        return _mcq(skill, "خالی جگہ کے لیے صحیح لفظ چنیں", c["sentence"], c["answer"], [(x, "meaning") for x in c["distractors"]], rng,
+                    en={"prompt": "Choose the right word for the blank"})
     if skill == "R4":
         p = rng.choice(pool["paragraphs"])
-        return _mcq(skill, "پیراگراف پڑھیں اور جواب چنیں", p["question"], p["answer"], [(x, "look_back") for x in p["distractors"]], rng, text=p["text"])
+        return _mcq(skill, "پیراگراف پڑھیں اور جواب چنیں", p["question"], p["answer"], [(x, "look_back") for x in p["distractors"]], rng, text=p["text"],
+                    en={"prompt": "Read the paragraph and choose the answer"})
     if skill == "R5":
         s = rng.choice(pool["stories"])
         return {
             "skill_id": skill, "kind": "read_aloud", "prompt_ur": "کہانی بلند آواز سے پڑھیں۔ مددگار سنے اور بتائے۔",
             "helper_ur": "تین یا کم غلطیاں ہوں تو ✓ دبائیں", "text": s["text"], "stimulus": "", "dir": "rtl", "answer": "",
+            "prompt_en": "Read the story aloud. The helper listens and marks it.",
+            "helper_en": "Tap ✓ if there are 3 or fewer mistakes", "stimulus_en": None,
             "options": [
-                {"text": "✓ ٹھیک پڑھا", "correct": True, "error": None},
-                {"text": "✗ زیادہ غلطیاں", "correct": False, "error": "similar_word"},
+                {"text": "✓ ٹھیک پڑھا", "text_en": "✓ Read well", "correct": True, "error": None},
+                {"text": "✗ زیادہ غلطیاں", "text_en": "✗ Many mistakes", "correct": False, "error": "similar_word"},
             ],
         }
     if skill == "R6":
         s = rng.choice(pool["stories"])
         q = rng.choice(s["questions"])
         err = "inference" if q["kind"] == "inferential" else "look_back"
-        return _mcq(skill, "کہانی پڑھیں اور جواب چنیں", q["question"], q["answer"], [(x, err) for x in q["distractors"]], rng, text=s["text"])
+        return _mcq(skill, "کہانی پڑھیں اور جواب چنیں", q["question"], q["answer"], [(x, err) for x in q["distractors"]], rng, text=s["text"],
+                    en={"prompt": "Read the story and choose the answer"})
     raise KeyError(skill)
 
 

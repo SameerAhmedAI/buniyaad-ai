@@ -10,6 +10,7 @@ import { readAloudHooks } from "../screens/practice.js";
 import { childCardHooks } from "../screens/child.js";
 import { groupSectionHooks, activityCard } from "../screens/group.js";
 import { settingsHooks } from "../screens/settings.js";
+import { t, L } from "../i18n.js";
 
 const READ_PASS = 0.85; // share of words read correctly that counts as a successful read-aloud
 const aiReady = () => state.online && state.gemini;
@@ -29,7 +30,7 @@ export async function aiFeature() {
 
   // Read-aloud scoring in the diagnostic for read_aloud items
   diagnoseItemHooks.push((item, answer) => {
-    if (item.type !== "read_aloud" || !aiReady()) return null;
+    if (item.format !== "read_aloud" || !aiReady()) return null;
     return recorder(item.stimulus, (res) => answer((res.accuracy || 0) >= READ_PASS), { autoAnswerDelay: 1800 });
   });
 
@@ -43,10 +44,10 @@ export async function aiFeature() {
       const acts = cached?.activities || bundled?.activities || [];
       const reviewed = cached ? false : !!bundled?.reviewed;
       box.replaceChildren(
-        ...acts.map((a, k) => activityCard(a, `AI سرگرمی ${k + 1}`, reviewed ? "AI activity" : "AI activity · needs your review")),
+        ...acts.map((a, k) => activityCard(a, `AI سرگرمی ${k + 1}`, reviewed ? `AI activity ${k + 1}` : `AI activity ${k + 1} · needs your review`)),
         aiReady()
-          ? h("div", { class: "row-actions" }, h("button", { class: "btn ghost", onclick: generate }, acts.length ? "🔄 نئی AI سرگرمیاں" : "✨ AI سے سرگرمیاں بنائیں · Generate activities"))
-          : acts.length ? null : h("p", { class: "muted" }, "AI سرگرمیوں کے لیے انٹرنیٹ اور سرور چاہیے · Connect to the server for AI activities")
+          ? h("div", { class: "row-actions" }, h("button", { class: "btn ghost", onclick: generate }, acts.length ? "🔄 نئی AI سرگرمیاں" : t("✨ AI سے سرگرمیاں بنائیں", "Generate activities")))
+          : acts.length ? null : h("p", { class: "muted" }, t("AI سرگرمیوں کے لیے انٹرنیٹ اور سرور چاہیے", "Connect to the server for AI activities"))
       );
     };
     const generate = async (e) => {
@@ -58,7 +59,7 @@ export async function aiFeature() {
         cached = { activities: res.activities, at: Date.now() };
         await db.setMeta(key, cached);
       } catch (err) {
-        toast(`AI دستیاب نہیں · ${err.message.slice(0, 60)}`);
+        toast(`${t("AI دستیاب نہیں", "AI not available")}: ${err.message.slice(0, 60)}`);
       }
       render();
     };
@@ -71,12 +72,14 @@ export async function aiFeature() {
     if (!result) return null;
     const out = h("div", {});
     const show = (note, audience) => {
-      const text = `${child.name}: ${note.summary_ur}\n${note.practice_tip_ur || ""}`.trim();
+      const summary = L(note, "summary");
+      const tip = L(note, "practice_tip");
+      const text = `${child.name}: ${summary}\n${tip || ""}`.trim();
       out.replaceChildren(
-        h("div", { class: "note" }, h("p", {}, note.summary_ur), note.practice_tip_ur ? h("p", { class: "tip" }, "🏠 ", note.practice_tip_ur) : null),
+        h("div", { class: "note", dir: state.lang === "en" && note.summary_en ? "ltr" : "rtl" }, h("p", {}, summary), tip ? h("p", { class: "tip" }, "🏠 ", tip) : null),
         h("div", { class: "row-actions" },
-          audience === "parent" ? h("a", { class: "btn small", href: `https://wa.me/?text=${encodeURIComponent(text)}`, target: "_blank", rel: "noopener" }, "واٹس ایپ پر بھیجیں · WhatsApp") : null,
-          h("button", { class: "btn ghost small", onclick: () => navigator.clipboard?.writeText(text).then(() => toast("کاپی ہو گیا · Copied")) }, "کاپی · Copy"))
+          audience === "parent" ? h("a", { class: "btn small", href: `https://wa.me/?text=${encodeURIComponent(text)}`, target: "_blank", rel: "noopener" }, t("واٹس ایپ پر بھیجیں", "WhatsApp")) : null,
+          h("button", { class: "btn ghost small", onclick: () => navigator.clipboard?.writeText(text).then(() => toast(t("کاپی ہو گیا", "Copied"))) }, t("کاپی", "Copy")))
       );
     };
     const make = (audience) => async (e) => {
@@ -87,7 +90,7 @@ export async function aiFeature() {
         await db.setMeta(`note_${child.id}_${audience}`, note);
         show(note, audience);
       } catch (err) {
-        toast(`AI دستیاب نہیں · ${err.message.slice(0, 60)}`);
+        toast(`${t("AI دستیاب نہیں", "AI not available")}: ${err.message.slice(0, 60)}`);
       }
       btn.disabled = false;
     };
@@ -100,8 +103,8 @@ export async function aiFeature() {
       bi("پیغام", "AI notes for parents and teacher", "section-title"),
       aiReady()
         ? h("div", { class: "row-actions" },
-            h("button", { class: "btn ghost small", onclick: make("parent") }, "👪 والدین کے لیے · For parents"),
-            h("button", { class: "btn ghost small", onclick: make("teacher") }, "👩‍🏫 استاد کے لیے · For teacher"))
+            h("button", { class: "btn ghost small", onclick: make("parent") }, t("👪 والدین کے لیے", "For parents")),
+            h("button", { class: "btn ghost small", onclick: make("teacher") }, t("👩‍🏫 استاد کے لیے", "For teacher")))
         : null,
       out
     );
@@ -118,9 +121,9 @@ export async function aiFeature() {
             h("p", {}, s.text),
             h("ul", { class: "muted" }, s.questions.map((q) => h("li", {}, `${q.question} → ${q.answer}`))),
             h("div", { class: "row-actions" },
-              s.reviewed ? h("span", { class: "chip mastered small" }, "منظور شدہ · Approved")
-                : h("button", { class: "btn small", onclick: () => setReviewed(k, true) }, "✓ منظور کریں · Approve"),
-              h("button", { class: "btn ghost small", onclick: () => remove(k) }, "حذف · Delete")))
+              s.reviewed ? h("span", { class: "chip mastered small" }, t("منظور شدہ", "Approved"))
+                : h("button", { class: "btn small", onclick: () => setReviewed(k, true) }, t("✓ منظور کریں", "Approve")),
+              h("button", { class: "btn ghost small", onclick: () => remove(k) }, t("حذف", "Delete"))))
         )
       );
     };
@@ -136,17 +139,17 @@ export async function aiFeature() {
         const st = await api("/ai/story", { level: "story", topic: TOPICS[existing.length % TOPICS.length], avoid });
         st.id = `L${Date.now().toString(36)}`;
         await save([...existing, st]);
-        toast("نئی کہانی تیار · Review it before use");
+        toast(t("نئی کہانی تیار", "Review it before use"));
       } catch (err) {
-        toast(`AI دستیاب نہیں · ${err.message.slice(0, 60)}`);
+        toast(`${t("AI دستیاب نہیں", "AI not available")}: ${err.message.slice(0, 60)}`);
       }
       btn.disabled = false;
     };
     render();
     return h("div", { class: "ai-stories" },
-      h("h3", {}, "AI کہانیاں · AI reading stories"),
-      h("p", { class: "muted" }, "بچوں کو صرف منظور شدہ کہانیاں دکھائی جاتی ہیں · Children only see stories you approve."),
-      aiReady() ? h("button", { class: "btn ghost", onclick: generate }, "✨ نئی کہانی بنائیں · Generate a story") : null,
+      h("h3", {}, t("AI کہانیاں", "AI reading stories")),
+      h("p", { class: "muted" }, t("بچوں کو صرف منظور شدہ کہانیاں دکھائی جاتی ہیں", "Children only see stories you approve.")),
+      aiReady() ? h("button", { class: "btn ghost", onclick: generate }, t("✨ نئی کہانی بنائیں", "Generate a story")) : null,
       list);
   });
 }
@@ -170,7 +173,7 @@ function recorder(expectedText, onResult, { autoAnswerDelay = 1500 } = {}) {
   let rec = null;
   let chunks = [];
   const idle = () =>
-    box.replaceChildren(h("button", { class: "btn mic", onclick: start }, "🎤 بچہ پڑھے، AI جانچے · Record reading"), h("p", { class: "en" }, "Or mark ✓ / ✗ yourself below"));
+    box.replaceChildren(h("button", { class: "btn mic", onclick: start }, t("🎤 بچہ پڑھے، AI جانچے", "Record reading")), h("p", { class: "en" }, "Or mark ✓ / ✗ yourself below"));
   const start = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -179,14 +182,14 @@ function recorder(expectedText, onResult, { autoAnswerDelay = 1500 } = {}) {
       rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
       rec.onstop = () => { stream.getTracks().forEach((t) => t.stop()); upload(); };
       rec.start();
-      box.replaceChildren(h("button", { class: "btn mic recording", onclick: () => rec.stop() }, "⏹ روکیں · Stop"), h("p", { class: "muted" }, "ریکارڈنگ… · Recording…"));
+      box.replaceChildren(h("button", { class: "btn mic recording", onclick: () => rec.stop() }, t("⏹ روکیں", "Stop")), h("p", { class: "muted" }, t("ریکارڈنگ…", "Recording…")));
     } catch (e) {
-      toast("مائیک کی اجازت نہیں ملی · Microphone not available");
+      toast(t("مائیک کی اجازت نہیں ملی", "Microphone not available"));
       idle();
     }
   };
   const upload = async () => {
-    box.replaceChildren(h("p", {}, "AI جانچ رہا ہے… · Scoring…"));
+    box.replaceChildren(h("p", {}, t("AI جانچ رہا ہے…", "Scoring…")));
     try {
       const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
       const form = new FormData();
@@ -196,13 +199,13 @@ function recorder(expectedText, onResult, { autoAnswerDelay = 1500 } = {}) {
       const pct = Math.round(100 * (res.accuracy || 0));
       box.replaceChildren(
         h("div", { class: `read-result ${pct >= READ_PASS * 100 ? "ok" : "no"}` },
-          h("strong", {}, `${pct}% الفاظ صحیح · words correct`),
-          res.missed_or_wrong_words?.length ? h("div", {}, "مشکل الفاظ: ", res.missed_or_wrong_words.map((w) => h("span", { class: "chip gap small" }, w))) : null,
+          h("strong", {}, t(`${pct}% الفاظ صحیح`, `${pct}% of words correct`)),
+          res.missed_or_wrong_words?.length ? h("div", {}, t("مشکل الفاظ: ", "Difficult words: "), res.missed_or_wrong_words.map((w) => h("span", { class: "chip gap small" }, w))) : null,
           res.notes_en ? h("p", { class: "en" }, res.notes_en) : null)
       );
       setTimeout(() => onResult(res), autoAnswerDelay);
     } catch (e) {
-      toast(`AI جانچ ناکام · ${e.message.slice(0, 60)}`);
+      toast(`${t("AI جانچ ناکام", "AI scoring failed")}: ${e.message.slice(0, 60)}`);
       idle();
     }
   };

@@ -75,10 +75,12 @@ function numFill(answer, distractors) {
   return out;
 }
 
-function mcq(skill, prompt, stimulus, answer, distractors, rng, dir = "rtl", helper = null, text = null) {
+function mcq(skill, prompt, stimulus, answer, distractors, rng, dir = "rtl", helper = null, text = null, en = {}) {
+  // en: optional English versions: prompt, helper, stimulus
   return {
     skill_id: skill, kind: "mcq", prompt_ur: prompt, helper_ur: helper, text,
     stimulus, dir, answer: String(answer),
+    prompt_en: en.prompt ?? null, helper_en: en.helper ?? null, stimulus_en: en.stimulus ?? null,
     options: options(rng, answer, distractors),
   };
 }
@@ -88,7 +90,7 @@ function genNumeracy(skill, rng, pool) {
     case "N1": {
       const k = rng.randint(1, 9);
       const d = numFill(k, [[k + 1, "miscount"], [k - 1, "miscount"]]);
-      return mcq(skill, "کتنے نقطے ہیں؟", Array(k).fill("●").join(" "), k, d, rng, "ltr");
+      return mcq(skill, "کتنے نقطے ہیں؟", Array(k).fill("●").join(" "), k, d, rng, "ltr", null, null, { prompt: "How many dots?" });
     }
     case "N2": {
       const t = rng.randint(1, 9);
@@ -96,7 +98,8 @@ function genNumeracy(skill, rng, pool) {
       if (o === t) o = (o % 9) + 1;
       const ans = 10 * t + o;
       const d = numFill(ans, [[10 * o + t, "digit_reversal"], [t + o, "place_value"]]);
-      return mcq(skill, "یہ کون سا عدد ہے؟", `${t} دہائیاں اور ${o} اکائیاں`, ans, d, rng);
+      return mcq(skill, "یہ کون سا عدد ہے؟", `${t} دہائیاں اور ${o} اکائیاں`, ans, d, rng, "rtl", null, null,
+        { prompt: "Which number is this?", stimulus: `${t} tens and ${o} ones` });
     }
     case "N3": {
       const h = rng.randint(1, 9), t = rng.randint(0, 9);
@@ -104,14 +107,15 @@ function genNumeracy(skill, rng, pool) {
       if (o === h) o = (o % 9) + 1;
       const ans = 100 * h + 10 * t + o;
       const d = numFill(ans, [[100 * o + 10 * t + h, "place_value"], [100 * h + 10 * o + t, "place_value"]]);
-      return mcq(skill, "یہ کون سا عدد ہے؟", `${h} سینکڑے، ${t} دہائیاں، ${o} اکائیاں`, ans, d, rng);
+      return mcq(skill, "یہ کون سا عدد ہے؟", `${h} سینکڑے، ${t} دہائیاں، ${o} اکائیاں`, ans, d, rng, "rtl", null, null,
+        { prompt: "Which number is this?", stimulus: `${h} hundreds, ${t} tens, ${o} ones` });
     }
     case "N4": {
       const a1 = rng.randint(1, 8), a0 = rng.randint(0, 8);
       const b1 = rng.randint(1, 9 - a1), b0 = rng.randint(0, 9 - a0);
       const a = 10 * a1 + a0, b = 10 * b1 + b0, ans = a + b;
       const d = numFill(ans, [[ans + 10, "tens_error"], [ans - 10, "tens_error"]]);
-      return mcq(skill, "جمع کریں", `${a} + ${b}`, ans, d, rng, "ltr");
+      return mcq(skill, "جمع کریں", `${a} + ${b}`, ans, d, rng, "ltr", null, null, { prompt: "Add" });
     }
     case "N5": {
       const a0 = rng.randint(2, 9);
@@ -122,14 +126,14 @@ function genNumeracy(skill, rng, pool) {
       const forgot = (a1 + b1) * 10 + (a0 + b0 - 10);
       const concat = parseInt(`${a1 + b1}${a0 + b0}`, 10);
       const d = numFill(ans, [[forgot, "forgot_carry"], [concat, "carry_concat"]]);
-      return mcq(skill, "جمع کریں", `${a} + ${b}`, ans, d, rng, "ltr");
+      return mcq(skill, "جمع کریں", `${a} + ${b}`, ans, d, rng, "ltr", null, null, { prompt: "Add" });
     }
     case "N6": {
       const a1 = rng.randint(2, 9), a0 = rng.randint(1, 9);
       const b1 = rng.randint(1, a1 - 1), b0 = rng.randint(0, a0);
       const a = 10 * a1 + a0, b = 10 * b1 + b0, ans = a - b;
       const d = numFill(ans, [[a + b, "added_not_subtracted"], [ans + 10, "tens_error"]]);
-      return mcq(skill, "تفریق کریں", `${a} - ${b}`, ans, d, rng, "ltr");
+      return mcq(skill, "تفریق کریں", `${a} - ${b}`, ans, d, rng, "ltr", null, null, { prompt: "Subtract" });
     }
     case "N7": {
       const a1 = rng.randint(3, 9), a0 = rng.randint(0, 8);
@@ -138,19 +142,19 @@ function genNumeracy(skill, rng, pool) {
       const a = 10 * a1 + a0, b = 10 * b1 + b0, ans = a - b;
       const smaller = (a1 - b1) * 10 + (b0 - a0);
       const d = numFill(ans, [[smaller, "smaller_from_larger"], [a + b, "added_not_subtracted"]]);
-      return mcq(skill, "تفریق کریں", `${a} - ${b}`, ans, d, rng, "ltr");
+      return mcq(skill, "تفریق کریں", `${a} - ${b}`, ans, d, rng, "ltr", null, null, { prompt: "Subtract" });
     }
     case "N8": {
       const x = rng.randint(2, 9), y = rng.randint(2, 9), ans = x * y;
       const d = numFill(ans, [[x * (y + 1), "adjacent_fact"], [x + y, "added_not_multiplied"]]);
-      return mcq(skill, "ضرب کریں", `${x} × ${y}`, ans, d, rng, "ltr");
+      return mcq(skill, "ضرب کریں", `${x} × ${y}`, ans, d, rng, "ltr", null, null, { prompt: "Multiply" });
     }
     case "N9": {
       const dv = rng.randint(2, 9);
       const q = rng.randint(Math.max(2, Math.ceil(10 / dv)), Math.floor(99 / dv));
       const n = dv * q;
       const d = numFill(q, [[q + 1, "off_by_one"], [n - dv, "subtracted_not_divided"]]);
-      return mcq(skill, "تقسیم کریں", `${n} ÷ ${dv}`, q, d, rng, "ltr");
+      return mcq(skill, "تقسیم کریں", `${n} ÷ ${dv}`, q, d, rng, "ltr", null, null, { prompt: "Divide" });
     }
     case "N10": {
       const tpl = rng.choice(pool.word_problems);
@@ -170,7 +174,7 @@ function genNumeracy(skill, rng, pool) {
         d = numFill(ans, [[Math.abs(a - b), "wrong_operation"], [ans + 10, "tens_error"]]);
       }
       const text = tpl.template.replaceAll("{name}", name).replaceAll("{a}", String(a)).replaceAll("{b}", String(b)).replaceAll("{obj}", tpl.obj);
-      return mcq(skill, "سوال پڑھ کر جواب چنیں", text, ans, d, rng);
+      return mcq(skill, "سوال پڑھ کر جواب چنیں", text, ans, d, rng, "rtl", null, null, { prompt: "Read the problem and choose the answer" });
     }
   }
   throw new Error(`Unknown skill ${skill}`);
@@ -188,7 +192,8 @@ function genReading(skill, rng, pool, knownLetters, focusWords = []) {
       const similar = group.filter((l) => l !== target);
       const others = order.filter((l) => !group.includes(l));
       const d = [...rng.shuffle(similar).map((l) => [l, "similar_letter"]), ...rng.shuffle(others).slice(0, 2).map((l) => [l, "generic"])];
-      return mcq(skill, "مددگار جو حرف بولے، وہ حرف چنیں", "", target, d, rng, "rtl", `حرف کا نام بولیں: «${names[target]}»`);
+      return mcq(skill, "مددگار جو حرف بولے، وہ حرف چنیں", "", target, d, rng, "rtl", `حرف کا نام بولیں: «${names[target]}»`, null,
+        { prompt: "Choose the letter the helper says", helper: `Say the letter name: «${names[target]}»` });
     }
     case "R2": {
       const words = pool.words;
@@ -201,24 +206,29 @@ function genReading(skill, rng, pool, knownLetters, focusWords = []) {
       const similar = words.filter((w) => w !== target && (firstGroup.includes(w[0]) || w[w.length - 1] === target[target.length - 1]));
       const others = words.filter((w) => w !== target && !similar.includes(w));
       const d = [...rng.shuffle(similar).slice(0, 2).map((w) => [w, "similar_word"]), ...rng.shuffle(others).slice(0, 2).map((w) => [w, "generic"])];
-      return mcq(skill, "مددگار جو لفظ بولے، وہ لفظ چنیں", "", target, d, rng, "rtl", `یہ لفظ بولیں: «${target}»`);
+      return mcq(skill, "مددگار جو لفظ بولے، وہ لفظ چنیں", "", target, d, rng, "rtl", `یہ لفظ بولیں: «${target}»`, null,
+        { prompt: "Choose the word the helper says", helper: `Say this word: «${target}»` });
     }
     case "R3": {
       const c = rng.choice(pool.cloze);
-      return mcq(skill, "خالی جگہ کے لیے صحیح لفظ چنیں", c.sentence, c.answer, c.distractors.map((x) => [x, "meaning"]), rng);
+      return mcq(skill, "خالی جگہ کے لیے صحیح لفظ چنیں", c.sentence, c.answer, c.distractors.map((x) => [x, "meaning"]), rng, "rtl", null, null,
+        { prompt: "Choose the right word for the blank" });
     }
     case "R4": {
       const p = rng.choice(pool.paragraphs);
-      return mcq(skill, "پیراگراف پڑھیں اور جواب چنیں", p.question, p.answer, p.distractors.map((x) => [x, "look_back"]), rng, "rtl", null, p.text);
+      return mcq(skill, "پیراگراف پڑھیں اور جواب چنیں", p.question, p.answer, p.distractors.map((x) => [x, "look_back"]), rng, "rtl", null, p.text,
+        { prompt: "Read the paragraph and choose the answer" });
     }
     case "R5": {
       const s = rng.choice(pool.stories);
       return {
         skill_id: skill, kind: "read_aloud", prompt_ur: "کہانی بلند آواز سے پڑھیں۔ مددگار سنے اور بتائے۔",
         helper_ur: "تین یا کم غلطیاں ہوں تو ✓ دبائیں", text: s.text, stimulus: "", dir: "rtl", answer: "",
+        prompt_en: "Read the story aloud. The helper listens and marks it.",
+        helper_en: "Tap ✓ if there are 3 or fewer mistakes", stimulus_en: null,
         options: [
-          { text: "✓ ٹھیک پڑھا", correct: true, error: null },
-          { text: "✗ زیادہ غلطیاں", correct: false, error: "similar_word" },
+          { text: "✓ ٹھیک پڑھا", text_en: "✓ Read well", correct: true, error: null },
+          { text: "✗ زیادہ غلطیاں", text_en: "✗ Many mistakes", correct: false, error: "similar_word" },
         ],
       };
     }
@@ -226,7 +236,8 @@ function genReading(skill, rng, pool, knownLetters, focusWords = []) {
       const s = rng.choice(pool.stories);
       const q = rng.choice(s.questions);
       const err = q.kind === "inferential" ? "inference" : "look_back";
-      return mcq(skill, "کہانی پڑھیں اور جواب چنیں", q.question, q.answer, q.distractors.map((x) => [x, err]), rng, "rtl", null, s.text);
+      return mcq(skill, "کہانی پڑھیں اور جواب چنیں", q.question, q.answer, q.distractors.map((x) => [x, err]), rng, "rtl", null, s.text,
+        { prompt: "Read the story and choose the answer" });
     }
   }
   throw new Error(`Unknown skill ${skill}`);

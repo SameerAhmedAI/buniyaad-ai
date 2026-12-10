@@ -49,13 +49,13 @@ export function gradesBehind(child, result) {
 
 export async function exportAll() {
   const out = {};
-  for (const s of ["children", "diagnostics", "practice"]) out[s] = await db.all(s);
+  for (const s of ["children", "diagnostics", "practice", "assignments"]) out[s] = await db.all(s);
   out.exportedAt = new Date().toISOString();
   return out;
 }
 
 export async function importAll(data, { replace = false } = {}) {
-  for (const s of ["children", "diagnostics", "practice"]) {
+  for (const s of ["children", "diagnostics", "practice", "assignments"]) {
     if (replace) await db.clear(s);
     for (const row of data[s] || []) await db.put(s, row);
   }

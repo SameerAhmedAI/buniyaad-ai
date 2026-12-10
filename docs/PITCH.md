@@ -31,7 +31,7 @@ Keep slides visual and nearly wordless; the talking points carry the content.
 Follow `docs/DEMO.md`.
 
 ## 8. Results (synthetic data)
-**Slide:** 16 questions vs. 48 at the same accuracy (0.98 vs. 0.97). 91% match with the child's true earliest gap.
+**Slide:** 16 questions vs. 48 at the same accuracy (0.96 vs. 0.95). The child answers on screen; the app checks every answer.
 **Say:** These numbers validate the pipeline on simulated children. They're not real-world results, and we won't claim learning gains until a pilot measures them.
 
 ## 9. Deployment

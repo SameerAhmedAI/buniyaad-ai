@@ -107,7 +107,7 @@ def simulate(seed: int):
                             "child_id": child_id, "round": rnd, "skill_id": s, "mastered": int(m),
                         })
                         for it in items_by_skill[s]:
-                            p_correct = (1 - P_SLIP) if m else P_GUESS
+                            p_correct = (1 - P_SLIP) if m else it.get("guess", P_GUESS)
                             response_rows.append({
                                 "child_id": child_id, "round": rnd, "skill_id": s,
                                 "item_id": it["id"], "correct": int(rng.random() < p_correct),

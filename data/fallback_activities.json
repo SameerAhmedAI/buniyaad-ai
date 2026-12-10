@@ -1,21 +1,277 @@
 {
   "notes": "Offline fallback: one activity per skill, used when Gemini is not configured or the device is offline. Have a fluent Urdu speaker review before use.",
   "activities": {
-    "R1": { "title_ur": "حروف کا کھیل", "title_en": "Letter game", "minutes": 10, "materials_ur": "چاک اور بورڈ", "steps_ur": ["بورڈ پر پانچ حروف لکھیں۔", "ایک حرف کی آواز بولیں اور بچے اس حرف کی طرف اشارہ کریں۔", "باری باری ہر بچہ ایک حرف پہچانے۔"] },
-    "R2": { "title_ur": "لفظ جوڑیں", "title_en": "Build words", "minutes": 10, "materials_ur": "کاغذ کے ٹکڑے", "steps_ur": ["کاغذ کے ٹکڑوں پر حروف لکھیں۔", "بچے حروف ملا کر آسان لفظ بنائیں جیسے گھر، آم۔", "ہر بچہ اپنا بنایا ہوا لفظ پڑھے۔"] },
-    "R3": { "title_ur": "جملہ پڑھو", "title_en": "Read a sentence", "minutes": 15, "materials_ur": "چاک اور بورڈ", "steps_ur": ["بورڈ پر ایک آسان جملہ لکھیں۔", "پہلے آپ پڑھیں، پھر سب بچے مل کر پڑھیں۔", "ہر بچہ اکیلے جملہ پڑھے اور ایک نیا جملہ بنائے۔"] },
-    "R4": { "title_ur": "پیراگراف کی مشق", "title_en": "Paragraph practice", "minutes": 15, "materials_ur": "کتاب یا بورڈ", "steps_ur": ["چار جملوں کا ایک چھوٹا پیراگراف لکھیں۔", "بچے جوڑیوں میں ایک ایک جملہ باری باری پڑھیں۔", "آخر میں پورا پیراگراف ایک ساتھ پڑھیں۔"] },
-    "R5": { "title_ur": "کہانی کا وقت", "title_en": "Story time", "minutes": 15, "materials_ur": "چھوٹی کہانی", "steps_ur": ["ایک چھوٹی کہانی بورڈ پر لکھیں یا کتاب سے دکھائیں۔", "بچے گروپ میں ایک ایک جملہ پڑھیں۔", "ایک بچہ پوری کہانی پڑھ کر سنائے۔"] },
-    "R6": { "title_ur": "کہانی کے سوال", "title_en": "Story questions", "minutes": 15, "materials_ur": "کہانی", "steps_ur": ["بچے ایک کہانی پڑھیں۔", "کہانی کے بارے میں کون، کیا، کہاں کے سوال پوچھیں۔", "بچے اپنے الفاظ میں کہانی سنائیں۔"] },
-    "N1": { "title_ur": "گنتی کا کھیل", "title_en": "Counting game", "minutes": 10, "materials_ur": "کنکر یا تیلیاں", "steps_ur": ["بچوں کو 1 سے 9 تک کنکر دیں۔", "بورڈ پر ایک عدد لکھیں اور بچے اتنے کنکر گنیں۔", "بچے باری باری عدد پہچانیں۔"] },
-    "N2": { "title_ur": "دہائی اور اکائی", "title_en": "Tens and ones", "minutes": 15, "materials_ur": "تیلیاں اور ربڑ بینڈ", "steps_ur": ["دس تیلیوں کا ایک بنڈل بنائیں۔", "بنڈل اور کھلی تیلیوں سے 47 جیسے عدد بنائیں۔", "بچے عدد دیکھ کر بنڈل بنائیں اور پڑھیں۔"] },
-    "N3": { "title_ur": "سینکڑے کی پہچان", "title_en": "Hundreds", "minutes": 15, "materials_ur": "کاغذ کی پٹیاں", "steps_ur": ["سو، دس اور ایک کی پٹیاں بنائیں۔", "پٹیوں سے 352 جیسا عدد بنائیں۔", "بچے عدد پڑھ کر خود پٹیوں سے بنائیں۔"] },
-    "N4": { "title_ur": "آسان جمع", "title_en": "Simple addition", "minutes": 15, "materials_ur": "تیلیاں", "steps_ur": ["دو اعداد تیلیوں سے بنائیں۔", "پہلے اکائیاں، پھر دہائیاں ملائیں۔", "بچے بورڈ پر سوال حل کریں۔"] },
-    "N5": { "title_ur": "حاصل والی جمع", "title_en": "Addition with carry", "minutes": 15, "materials_ur": "تیلیاں اور ربڑ بینڈ", "steps_ur": ["اکائیاں ملائیں، دس سے زیادہ ہوں تو بنڈل بنائیں۔", "بنڈل کو دہائیوں میں لے جائیں۔", "بچے جوڑیوں میں تین سوال حل کریں۔"] },
-    "N6": { "title_ur": "آسان تفریق", "title_en": "Simple subtraction", "minutes": 15, "materials_ur": "کنکر", "steps_ur": ["بچوں کو کنکر دیں اور کچھ واپس لیں۔", "بتائیں کتنے بچے۔", "بورڈ پر یہی سوال اعداد میں لکھ کر حل کریں۔"] },
-    "N7": { "title_ur": "ادھار والی تفریق", "title_en": "Subtraction with borrowing", "minutes": 15, "materials_ur": "تیلیاں اور ربڑ بینڈ", "steps_ur": ["اکائیاں کم ہوں تو ایک بنڈل کھولیں۔", "کھلی تیلیوں سے تفریق کریں۔", "بچے جوڑیوں میں تین سوال حل کریں۔"] },
-    "N8": { "title_ur": "ضرب کی قطاریں", "title_en": "Multiplication rows", "minutes": 15, "materials_ur": "کنکر", "steps_ur": ["کنکروں کی برابر قطاریں بنائیں، جیسے 3 قطاریں 4 کنکر۔", "بچے گن کر جواب نکالیں۔", "پہاڑا مل کر دہرائیں۔"] },
-    "N9": { "title_ur": "برابر بانٹیں", "title_en": "Share equally", "minutes": 15, "materials_ur": "کنکر یا تیلیاں", "steps_ur": ["کنکر چار بچوں میں برابر بانٹیں۔", "بتائیں ہر بچے کو کتنے ملے۔", "یہی سوال تقسیم کے نشان کے ساتھ بورڈ پر لکھیں۔"] },
-    "N10": { "title_ur": "روزمرہ کے سوال", "title_en": "Everyday problems", "minutes": 15, "materials_ur": "بورڈ", "steps_ur": ["دکان یا گھر کا ایک آسان سوال سنائیں۔", "بچے بتائیں جمع ہے یا تفریق۔", "بچے سوال حل کر کے جواب سمجھائیں۔"] }
+    "R1": {
+      "title_ur": "حروف کا کھیل",
+      "title_en": "Letter game",
+      "minutes": 10,
+      "materials_ur": "چاک اور بورڈ",
+      "steps_ur": [
+        "بورڈ پر پانچ حروف لکھیں۔",
+        "ایک حرف کی آواز بولیں اور بچے اس حرف کی طرف اشارہ کریں۔",
+        "باری باری ہر بچہ ایک حرف پہچانے۔"
+      ],
+      "materials_en": "Chalk and board",
+      "steps_en": [
+        "Write five letters on the board.",
+        "Say one letter's sound; children point to it.",
+        "Each child takes a turn naming a letter."
+      ]
+    },
+    "R2": {
+      "title_ur": "لفظ جوڑیں",
+      "title_en": "Build words",
+      "minutes": 10,
+      "materials_ur": "کاغذ کے ٹکڑے",
+      "steps_ur": [
+        "کاغذ کے ٹکڑوں پر حروف لکھیں۔",
+        "بچے حروف ملا کر آسان لفظ بنائیں جیسے گھر، آم۔",
+        "ہر بچہ اپنا بنایا ہوا لفظ پڑھے۔"
+      ],
+      "materials_en": "Paper pieces",
+      "steps_en": [
+        "Write letters on pieces of paper.",
+        "Children join letters to make simple words like گھر and آم.",
+        "Each child reads the word they made."
+      ]
+    },
+    "R3": {
+      "title_ur": "جملہ پڑھو",
+      "title_en": "Read a sentence",
+      "minutes": 15,
+      "materials_ur": "چاک اور بورڈ",
+      "steps_ur": [
+        "بورڈ پر ایک آسان جملہ لکھیں۔",
+        "پہلے آپ پڑھیں، پھر سب بچے مل کر پڑھیں۔",
+        "ہر بچہ اکیلے جملہ پڑھے اور ایک نیا جملہ بنائے۔"
+      ],
+      "materials_en": "Chalk and board",
+      "steps_en": [
+        "Write a simple sentence on the board.",
+        "You read it first, then everyone reads it together.",
+        "Each child reads it alone and makes a new sentence."
+      ]
+    },
+    "R4": {
+      "title_ur": "پیراگراف کی مشق",
+      "title_en": "Paragraph practice",
+      "minutes": 15,
+      "materials_ur": "کتاب یا بورڈ",
+      "steps_ur": [
+        "چار جملوں کا ایک چھوٹا پیراگراف لکھیں۔",
+        "بچے جوڑیوں میں ایک ایک جملہ باری باری پڑھیں۔",
+        "آخر میں پورا پیراگراف ایک ساتھ پڑھیں۔"
+      ],
+      "materials_en": "Book or board",
+      "steps_en": [
+        "Write a short four-sentence paragraph.",
+        "In pairs, children take turns reading one sentence.",
+        "Finally, read the whole paragraph together."
+      ]
+    },
+    "R5": {
+      "title_ur": "کہانی کا وقت",
+      "title_en": "Story time",
+      "minutes": 15,
+      "materials_ur": "چھوٹی کہانی",
+      "steps_ur": [
+        "ایک چھوٹی کہانی بورڈ پر لکھیں یا کتاب سے دکھائیں۔",
+        "بچے گروپ میں ایک ایک جملہ پڑھیں۔",
+        "ایک بچہ پوری کہانی پڑھ کر سنائے۔"
+      ],
+      "materials_en": "A short story",
+      "steps_en": [
+        "Write a short story on the board or show it in a book.",
+        "In the group, each child reads one sentence.",
+        "One child reads the whole story aloud."
+      ]
+    },
+    "R6": {
+      "title_ur": "کہانی کے سوال",
+      "title_en": "Story questions",
+      "minutes": 15,
+      "materials_ur": "کہانی",
+      "steps_ur": [
+        "بچے ایک کہانی پڑھیں۔",
+        "کہانی کے بارے میں کون، کیا، کہاں کے سوال پوچھیں۔",
+        "بچے اپنے الفاظ میں کہانی سنائیں۔"
+      ],
+      "materials_en": "A story",
+      "steps_en": [
+        "Children read a story.",
+        "Ask who, what and where questions about it.",
+        "Children retell the story in their own words."
+      ]
+    },
+    "N1": {
+      "title_ur": "گنتی کا کھیل",
+      "title_en": "Counting game",
+      "minutes": 10,
+      "materials_ur": "کنکر یا تیلیاں",
+      "steps_ur": [
+        "بچوں کو 1 سے 9 تک کنکر دیں۔",
+        "بورڈ پر ایک عدد لکھیں اور بچے اتنے کنکر گنیں۔",
+        "بچے باری باری عدد پہچانیں۔"
+      ],
+      "materials_en": "Pebbles or sticks",
+      "steps_en": [
+        "Give children 1 to 9 pebbles.",
+        "Write a number on the board; children count out that many.",
+        "Children take turns recognising numbers."
+      ]
+    },
+    "N2": {
+      "title_ur": "دہائی اور اکائی",
+      "title_en": "Tens and ones",
+      "minutes": 15,
+      "materials_ur": "تیلیاں اور ربڑ بینڈ",
+      "steps_ur": [
+        "دس تیلیوں کا ایک بنڈل بنائیں۔",
+        "بنڈل اور کھلی تیلیوں سے 47 جیسے عدد بنائیں۔",
+        "بچے عدد دیکھ کر بنڈل بنائیں اور پڑھیں۔"
+      ],
+      "materials_en": "Sticks and rubber bands",
+      "steps_en": [
+        "Make a bundle of ten sticks.",
+        "Make numbers like 47 with bundles and loose sticks.",
+        "Children read a number and make it with bundles."
+      ]
+    },
+    "N3": {
+      "title_ur": "سینکڑے کی پہچان",
+      "title_en": "Hundreds",
+      "minutes": 15,
+      "materials_ur": "کاغذ کی پٹیاں",
+      "steps_ur": [
+        "سو، دس اور ایک کی پٹیاں بنائیں۔",
+        "پٹیوں سے 352 جیسا عدد بنائیں۔",
+        "بچے عدد پڑھ کر خود پٹیوں سے بنائیں۔"
+      ],
+      "materials_en": "Paper strips",
+      "steps_en": [
+        "Make hundred, ten and one strips.",
+        "Make a number like 352 with the strips.",
+        "Children read a number and build it with strips."
+      ]
+    },
+    "N4": {
+      "title_ur": "آسان جمع",
+      "title_en": "Simple addition",
+      "minutes": 15,
+      "materials_ur": "تیلیاں",
+      "steps_ur": [
+        "دو اعداد تیلیوں سے بنائیں۔",
+        "پہلے اکائیاں، پھر دہائیاں ملائیں۔",
+        "بچے بورڈ پر سوال حل کریں۔"
+      ],
+      "materials_en": "Sticks",
+      "steps_en": [
+        "Make two numbers with sticks.",
+        "Join the ones first, then the tens.",
+        "Children solve problems on the board."
+      ]
+    },
+    "N5": {
+      "title_ur": "حاصل والی جمع",
+      "title_en": "Addition with carry",
+      "minutes": 15,
+      "materials_ur": "تیلیاں اور ربڑ بینڈ",
+      "steps_ur": [
+        "اکائیاں ملائیں، دس سے زیادہ ہوں تو بنڈل بنائیں۔",
+        "بنڈل کو دہائیوں میں لے جائیں۔",
+        "بچے جوڑیوں میں تین سوال حل کریں۔"
+      ],
+      "materials_en": "Sticks and rubber bands",
+      "steps_en": [
+        "Join the ones; if there are more than ten, make a bundle.",
+        "Move the bundle to the tens.",
+        "Children solve three problems in pairs."
+      ]
+    },
+    "N6": {
+      "title_ur": "آسان تفریق",
+      "title_en": "Simple subtraction",
+      "minutes": 15,
+      "materials_ur": "کنکر",
+      "steps_ur": [
+        "بچوں کو کنکر دیں اور کچھ واپس لیں۔",
+        "بتائیں کتنے بچے۔",
+        "بورڈ پر یہی سوال اعداد میں لکھ کر حل کریں۔"
+      ],
+      "materials_en": "Pebbles",
+      "steps_en": [
+        "Give children pebbles and take some back.",
+        "Ask how many are left.",
+        "Write the same problem in numbers and solve it."
+      ]
+    },
+    "N7": {
+      "title_ur": "ادھار والی تفریق",
+      "title_en": "Subtraction with borrowing",
+      "minutes": 15,
+      "materials_ur": "تیلیاں اور ربڑ بینڈ",
+      "steps_ur": [
+        "اکائیاں کم ہوں تو ایک بنڈل کھولیں۔",
+        "کھلی تیلیوں سے تفریق کریں۔",
+        "بچے جوڑیوں میں تین سوال حل کریں۔"
+      ],
+      "materials_en": "Sticks and rubber bands",
+      "steps_en": [
+        "If there aren't enough ones, open a bundle.",
+        "Subtract using the loose sticks.",
+        "Children solve three problems in pairs."
+      ]
+    },
+    "N8": {
+      "title_ur": "ضرب کی قطاریں",
+      "title_en": "Multiplication rows",
+      "minutes": 15,
+      "materials_ur": "کنکر",
+      "steps_ur": [
+        "کنکروں کی برابر قطاریں بنائیں، جیسے 3 قطاریں 4 کنکر۔",
+        "بچے گن کر جواب نکالیں۔",
+        "پہاڑا مل کر دہرائیں۔"
+      ],
+      "materials_en": "Pebbles",
+      "steps_en": [
+        "Make equal rows of pebbles, e.g. 3 rows of 4.",
+        "Children count to find the answer.",
+        "Say the times table together."
+      ]
+    },
+    "N9": {
+      "title_ur": "برابر بانٹیں",
+      "title_en": "Share equally",
+      "minutes": 15,
+      "materials_ur": "کنکر یا تیلیاں",
+      "steps_ur": [
+        "کنکر چار بچوں میں برابر بانٹیں۔",
+        "بتائیں ہر بچے کو کتنے ملے۔",
+        "یہی سوال تقسیم کے نشان کے ساتھ بورڈ پر لکھیں۔"
+      ],
+      "materials_en": "Pebbles or sticks",
+      "steps_en": [
+        "Share pebbles equally among four children.",
+        "Ask how many each child got.",
+        "Write the same problem with the ÷ sign on the board."
+      ]
+    },
+    "N10": {
+      "title_ur": "روزمرہ کے سوال",
+      "title_en": "Everyday problems",
+      "minutes": 15,
+      "materials_ur": "بورڈ",
+      "steps_ur": [
+        "دکان یا گھر کا ایک آسان سوال سنائیں۔",
+        "بچے بتائیں جمع ہے یا تفریق۔",
+        "بچے سوال حل کر کے جواب سمجھائیں۔"
+      ],
+      "materials_en": "Board",
+      "steps_en": [
+        "Tell a simple shop or home problem.",
+        "Children say whether it is addition or subtraction.",
+        "Children solve it and explain their answer."
+      ]
+    }
   }
 }

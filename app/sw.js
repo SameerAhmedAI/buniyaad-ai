@@ -1,7 +1,7 @@
 // Service worker: caches the app shell and offline bundle so everything core works without internet.
 // Bump VERSION whenever app files change so devices pick up the new version.
 
-const VERSION = "buniyaad-v4";
+const VERSION = "buniyaad-v8";
 const SHELL = [
   "./",
   "index.html",
@@ -15,6 +15,11 @@ const SHELL = [
   "js/db.js",
   "js/data.js",
   "js/ui.js",
+  "js/i18n.js",
+  "js/assignments.js",
+  "js/features/roles.js",
+  "js/screens/welcome.js",
+  "js/screens/student.js",
   "js/engine/graph.js",
   "js/engine/bkt.js",
   "js/engine/adaptive.js",

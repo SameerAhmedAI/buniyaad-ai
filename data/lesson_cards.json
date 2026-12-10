@@ -3,132 +3,532 @@
   "notes": "One lesson card per skill for teaching a group (20-30 minutes). Structure: concrete (objects) -> pictorial (drawings) -> abstract (symbols) -> quick check. Review the Urdu with a fluent speaker.",
   "cards": {
     "R1": {
-      "objective_ur": "بچے حروف کو دیکھ کر ان کا نام بتا سکیں۔", "objective_en": "Recognise and name letters.", "minutes": 20,
+      "objective_ur": "بچے حروف کو دیکھ کر ان کا نام بتا سکیں۔",
+      "objective_en": "Recognise and name letters.",
+      "minutes": 20,
       "materials_ur": "چاک، بورڈ، کاغذ کے کارڈ",
-      "concrete_ur": ["ریت یا مٹی پر انگلی سے ایک حرف بنائیں اور اس کا نام بولیں۔", "بچے بھی انگلی سے وہی حرف بنائیں اور نام دہرائیں۔"],
-      "pictorial_ur": ["بورڈ پر حرف بنائیں اور اس سے شروع ہونے والی چیز کی تصویر بنائیں، جیسے ب سے بلی۔", "ایک جیسے حروف (ب، پ، ت) ساتھ ساتھ لکھ کر نقطوں کا فرق دکھائیں۔"],
-      "abstract_ur": ["کارڈ پر حرف دکھائیں، بچے نام بتائیں۔", "حرف کا نام بولیں، بچے بورڈ پر صحیح حرف کی طرف اشارہ کریں۔"],
-      "check_ur": "ہر بچے کو تین حرف دکھائیں۔ تینوں کا نام بتا دے تو اگلے حروف پر جائیں۔"
+      "concrete_ur": [
+        "ریت یا مٹی پر انگلی سے ایک حرف بنائیں اور اس کا نام بولیں۔",
+        "بچے بھی انگلی سے وہی حرف بنائیں اور نام دہرائیں۔"
+      ],
+      "pictorial_ur": [
+        "بورڈ پر حرف بنائیں اور اس سے شروع ہونے والی چیز کی تصویر بنائیں، جیسے ب سے بلی۔",
+        "ایک جیسے حروف (ب، پ، ت) ساتھ ساتھ لکھ کر نقطوں کا فرق دکھائیں۔"
+      ],
+      "abstract_ur": [
+        "کارڈ پر حرف دکھائیں، بچے نام بتائیں۔",
+        "حرف کا نام بولیں، بچے بورڈ پر صحیح حرف کی طرف اشارہ کریں۔"
+      ],
+      "check_ur": "ہر بچے کو تین حرف دکھائیں۔ تینوں کا نام بتا دے تو اگلے حروف پر جائیں۔",
+      "materials_en": "Chalk, board, paper cards",
+      "concrete_en": [
+        "Draw a letter with your finger in sand or soil and say its name.",
+        "Children draw the same letter with their finger and repeat the name."
+      ],
+      "pictorial_en": [
+        "Draw the letter on the board with a picture of something that starts with it, e.g. ب for بلی (cat).",
+        "Write look-alike letters (ب، پ، ت) side by side and show how the dots differ."
+      ],
+      "abstract_en": [
+        "Show a letter card; children say its name.",
+        "Say a letter name; children point to the right letter on the board."
+      ],
+      "check_en": "Show each child three letters. If they name all three, move on to new letters."
     },
     "R2": {
-      "objective_ur": "بچے حروف جوڑ کر آسان الفاظ پڑھ سکیں۔", "objective_en": "Blend letters to read simple words.", "minutes": 25,
+      "objective_ur": "بچے حروف جوڑ کر آسان الفاظ پڑھ سکیں۔",
+      "objective_en": "Blend letters to read simple words.",
+      "minutes": 25,
       "materials_ur": "حروف کے کارڈ، بورڈ",
-      "concrete_ur": ["حروف کے کارڈ ملا کر لفظ بنائیں، جیسے ب + س = بس۔", "ہر حرف کی آواز بول کر پھر جلدی جلدی ملا کر پورا لفظ بولیں۔"],
-      "pictorial_ur": ["بورڈ پر لفظ لکھیں اور ساتھ اس کی تصویر بنائیں۔", "حروف کے نیچے لکیر کھینچیں تاکہ بچے ایک ایک حرف دیکھیں۔"],
-      "abstract_ur": ["بغیر تصویر کے پانچ الفاظ لکھیں، بچے باری باری پڑھیں۔", "ایک حرف بدل کر نیا لفظ بنائیں، جیسے بس سے رس۔"],
-      "check_ur": "ہر بچہ پانچ میں سے چار الفاظ صحیح پڑھ لے تو جملوں پر جائیں۔"
+      "concrete_ur": [
+        "حروف کے کارڈ ملا کر لفظ بنائیں، جیسے ب + س = بس۔",
+        "ہر حرف کی آواز بول کر پھر جلدی جلدی ملا کر پورا لفظ بولیں۔"
+      ],
+      "pictorial_ur": [
+        "بورڈ پر لفظ لکھیں اور ساتھ اس کی تصویر بنائیں۔",
+        "حروف کے نیچے لکیر کھینچیں تاکہ بچے ایک ایک حرف دیکھیں۔"
+      ],
+      "abstract_ur": [
+        "بغیر تصویر کے پانچ الفاظ لکھیں، بچے باری باری پڑھیں۔",
+        "ایک حرف بدل کر نیا لفظ بنائیں، جیسے بس سے رس۔"
+      ],
+      "check_ur": "ہر بچہ پانچ میں سے چار الفاظ صحیح پڑھ لے تو جملوں پر جائیں۔",
+      "materials_en": "Letter cards, board",
+      "concrete_en": [
+        "Join letter cards to make a word, e.g. ب + س = بس.",
+        "Say each letter sound, then blend them quickly into the whole word."
+      ],
+      "pictorial_en": [
+        "Write the word on the board with a picture next to it.",
+        "Underline each letter so children look at them one by one."
+      ],
+      "abstract_en": [
+        "Write five words without pictures; children take turns reading.",
+        "Change one letter to make a new word, e.g. بس to رس."
+      ],
+      "check_en": "When a child reads four out of five words correctly, move on to sentences."
     },
     "R3": {
-      "objective_ur": "بچے آسان جملے روانی سے پڑھ سکیں۔", "objective_en": "Read simple sentences fluently.", "minutes": 25,
+      "objective_ur": "بچے آسان جملے روانی سے پڑھ سکیں۔",
+      "objective_en": "Read simple sentences fluently.",
+      "minutes": 25,
       "materials_ur": "بورڈ، کاغذ کی پٹیاں",
-      "concrete_ur": ["کاغذ کی پٹیوں پر الفاظ لکھیں۔ بچے پٹیاں ترتیب دے کر جملہ بنائیں۔", "بنایا ہوا جملہ سب مل کر پڑھیں۔"],
-      "pictorial_ur": ["بورڈ پر ایک آسان تصویر بنائیں اور اس کے بارے میں ایک جملہ لکھیں۔", "جملے کے ہر لفظ پر انگلی رکھ کر پڑھیں۔"],
-      "abstract_ur": ["تین نئے جملے لکھیں، پہلے آپ پڑھیں، پھر بچے مل کر، پھر اکیلے۔", "ایک لفظ خالی چھوڑیں، بچے صحیح لفظ بتائیں۔"],
-      "check_ur": "ہر بچہ دو جملے بغیر رکے پڑھ لے تو پیراگراف پر جائیں۔"
+      "concrete_ur": [
+        "کاغذ کی پٹیوں پر الفاظ لکھیں۔ بچے پٹیاں ترتیب دے کر جملہ بنائیں۔",
+        "بنایا ہوا جملہ سب مل کر پڑھیں۔"
+      ],
+      "pictorial_ur": [
+        "بورڈ پر ایک آسان تصویر بنائیں اور اس کے بارے میں ایک جملہ لکھیں۔",
+        "جملے کے ہر لفظ پر انگلی رکھ کر پڑھیں۔"
+      ],
+      "abstract_ur": [
+        "تین نئے جملے لکھیں، پہلے آپ پڑھیں، پھر بچے مل کر، پھر اکیلے۔",
+        "ایک لفظ خالی چھوڑیں، بچے صحیح لفظ بتائیں۔"
+      ],
+      "check_ur": "ہر بچہ دو جملے بغیر رکے پڑھ لے تو پیراگراف پر جائیں۔",
+      "materials_en": "Board, paper strips",
+      "concrete_en": [
+        "Write words on paper strips. Children arrange them into a sentence.",
+        "Everyone reads the sentence they built together."
+      ],
+      "pictorial_en": [
+        "Draw a simple picture on the board and write one sentence about it.",
+        "Read the sentence with a finger under each word."
+      ],
+      "abstract_en": [
+        "Write three new sentences: you read first, then children together, then alone.",
+        "Leave one word blank; children say the right word."
+      ],
+      "check_en": "When a child reads two sentences without stopping, move on to paragraphs."
     },
     "R4": {
-      "objective_ur": "بچے چار پانچ جملوں کا پیراگراف پڑھ کر سمجھ سکیں۔", "objective_en": "Read and understand a short paragraph.", "minutes": 25,
+      "objective_ur": "بچے چار پانچ جملوں کا پیراگراف پڑھ کر سمجھ سکیں۔",
+      "objective_en": "Read and understand a short paragraph.",
+      "minutes": 25,
       "materials_ur": "بورڈ یا درسی کتاب",
-      "concrete_ur": ["پیراگراف میں جو ہوا، بچے اس کی اداکاری کریں۔", "اداکاری کے بعد ہر بچہ ایک جملہ بولے۔"],
-      "pictorial_ur": ["پیراگراف کے ہر جملے کے ساتھ ایک چھوٹی سی تصویر بنائیں۔", "تصویروں کی مدد سے بچے ترتیب یاد کریں۔"],
-      "abstract_ur": ["بچے جوڑیوں میں باری باری ایک ایک جملہ پڑھیں۔", "پڑھنے کے بعد کون، کیا، کہاں کے سوال پوچھیں۔"],
-      "check_ur": "بچہ پیراگراف پڑھ کر ایک سوال کا صحیح جواب دے تو کہانی پر جائیں۔"
+      "concrete_ur": [
+        "پیراگراف میں جو ہوا، بچے اس کی اداکاری کریں۔",
+        "اداکاری کے بعد ہر بچہ ایک جملہ بولے۔"
+      ],
+      "pictorial_ur": [
+        "پیراگراف کے ہر جملے کے ساتھ ایک چھوٹی سی تصویر بنائیں۔",
+        "تصویروں کی مدد سے بچے ترتیب یاد کریں۔"
+      ],
+      "abstract_ur": [
+        "بچے جوڑیوں میں باری باری ایک ایک جملہ پڑھیں۔",
+        "پڑھنے کے بعد کون، کیا، کہاں کے سوال پوچھیں۔"
+      ],
+      "check_ur": "بچہ پیراگراف پڑھ کر ایک سوال کا صحیح جواب دے تو کہانی پر جائیں۔",
+      "materials_en": "Board or textbook",
+      "concrete_en": [
+        "Children act out what happens in the paragraph.",
+        "After acting, each child says one sentence."
+      ],
+      "pictorial_en": [
+        "Draw a small picture next to each sentence of the paragraph.",
+        "Children use the pictures to remember the order."
+      ],
+      "abstract_en": [
+        "In pairs, children take turns reading one sentence each.",
+        "After reading, ask who, what and where questions."
+      ],
+      "check_en": "When a child reads the paragraph and answers one question correctly, move on to stories."
     },
     "R5": {
-      "objective_ur": "بچے آٹھ دس جملوں کی کہانی روانی سے پڑھ سکیں۔", "objective_en": "Read a short story fluently.", "minutes": 30,
+      "objective_ur": "بچے آٹھ دس جملوں کی کہانی روانی سے پڑھ سکیں۔",
+      "objective_en": "Read a short story fluently.",
+      "minutes": 30,
       "materials_ur": "چھوٹی کہانی (بورڈ یا کتاب)",
-      "concrete_ur": ["کہانی کے کردار بانٹیں، بچے اپنے حصے کے جملے پڑھیں۔", "مشکل الفاظ پہلے بورڈ پر الگ لکھ کر پڑھوائیں۔"],
-      "pictorial_ur": ["کہانی کو تین حصوں میں بانٹ کر ہر حصے کی تصویر بنائیں: شروع، درمیان، آخر۔", "تصویریں دیکھ کر بچے کہانی سنائیں۔"],
-      "abstract_ur": ["پہلے آپ کہانی پڑھ کر سنائیں، پھر بچے ساتھ ساتھ پڑھیں۔", "ہر بچہ اکیلے کہانی پڑھے، باقی غور سے سنیں۔"],
-      "check_ur": "بچہ پوری کہانی زیادہ سے زیادہ تین غلطیوں کے ساتھ پڑھ لے تو سمجھ پر کام کریں۔"
+      "concrete_ur": [
+        "کہانی کے کردار بانٹیں، بچے اپنے حصے کے جملے پڑھیں۔",
+        "مشکل الفاظ پہلے بورڈ پر الگ لکھ کر پڑھوائیں۔"
+      ],
+      "pictorial_ur": [
+        "کہانی کو تین حصوں میں بانٹ کر ہر حصے کی تصویر بنائیں: شروع، درمیان، آخر۔",
+        "تصویریں دیکھ کر بچے کہانی سنائیں۔"
+      ],
+      "abstract_ur": [
+        "پہلے آپ کہانی پڑھ کر سنائیں، پھر بچے ساتھ ساتھ پڑھیں۔",
+        "ہر بچہ اکیلے کہانی پڑھے، باقی غور سے سنیں۔"
+      ],
+      "check_ur": "بچہ پوری کہانی زیادہ سے زیادہ تین غلطیوں کے ساتھ پڑھ لے تو سمجھ پر کام کریں۔",
+      "materials_en": "A short story (board or book)",
+      "concrete_en": [
+        "Give out the story's characters; children read their own lines.",
+        "Write the hard words on the board first and practise them."
+      ],
+      "pictorial_en": [
+        "Split the story into three parts and draw each: beginning, middle, end.",
+        "Children retell the story using the pictures."
+      ],
+      "abstract_en": [
+        "Read the story aloud first, then children read along.",
+        "Each child reads the story alone while the others listen."
+      ],
+      "check_en": "When a child reads the whole story with three mistakes or fewer, move on to comprehension."
     },
     "R6": {
-      "objective_ur": "بچے کہانی پڑھ کر سوالوں کے جواب دے سکیں اور وجہ بتا سکیں۔", "objective_en": "Answer literal and 'why' questions about a story.", "minutes": 30,
+      "objective_ur": "بچے کہانی پڑھ کر سوالوں کے جواب دے سکیں اور وجہ بتا سکیں۔",
+      "objective_en": "Answer literal and 'why' questions about a story.",
+      "minutes": 30,
       "materials_ur": "کہانی، بورڈ",
-      "concrete_ur": ["کہانی پڑھنے کے بعد بچے کرداروں کی طرح بات کریں: تم نے ایسا کیوں کیا؟", "ہر بچہ کہانی کا ایک واقعہ اپنے الفاظ میں سنائے۔"],
-      "pictorial_ur": ["بورڈ پر دو خانے بنائیں: کیا ہوا؟ اور کیوں ہوا؟", "بچے دونوں خانوں کے لیے جواب بتائیں۔"],
-      "abstract_ur": ["کہانی سے دو سیدھے سوال اور ایک کیوں والا سوال پوچھیں۔", "بچے کہانی میں واپس جا کر جواب والا جملہ دکھائیں۔"],
-      "check_ur": "بچہ ایک کیوں والے سوال کا صحیح جواب دے سکے تو مہارت مکمل ہے۔"
+      "concrete_ur": [
+        "کہانی پڑھنے کے بعد بچے کرداروں کی طرح بات کریں: تم نے ایسا کیوں کیا؟",
+        "ہر بچہ کہانی کا ایک واقعہ اپنے الفاظ میں سنائے۔"
+      ],
+      "pictorial_ur": [
+        "بورڈ پر دو خانے بنائیں: کیا ہوا؟ اور کیوں ہوا؟",
+        "بچے دونوں خانوں کے لیے جواب بتائیں۔"
+      ],
+      "abstract_ur": [
+        "کہانی سے دو سیدھے سوال اور ایک کیوں والا سوال پوچھیں۔",
+        "بچے کہانی میں واپس جا کر جواب والا جملہ دکھائیں۔"
+      ],
+      "check_ur": "بچہ ایک کیوں والے سوال کا صحیح جواب دے سکے تو مہارت مکمل ہے۔",
+      "materials_en": "A story, board",
+      "concrete_en": [
+        "After reading, children speak as the characters: why did you do that?",
+        "Each child retells one event in their own words."
+      ],
+      "pictorial_en": [
+        "Draw two boxes on the board: What happened? and Why?",
+        "Children give answers for both boxes."
+      ],
+      "abstract_en": [
+        "Ask two direct questions and one 'why' question about the story.",
+        "Children go back to the story and point to the sentence with the answer."
+      ],
+      "check_en": "When a child correctly answers a 'why' question, the skill is mastered."
     },
     "N1": {
-      "objective_ur": "بچے 1 سے 9 تک اعداد پہچانیں اور گن سکیں۔", "objective_en": "Recognise and count numbers 1-9.", "minutes": 20,
+      "objective_ur": "بچے 1 سے 9 تک اعداد پہچانیں اور گن سکیں۔",
+      "objective_en": "Recognise and count numbers 1-9.",
+      "minutes": 20,
       "materials_ur": "کنکر، تیلیاں، بورڈ",
-      "concrete_ur": ["بچوں کو کنکر دیں۔ ایک ایک کنکر پر انگلی رکھ کر گنوائیں۔", "عدد بولیں، بچے اتنے کنکر الگ کریں۔"],
-      "pictorial_ur": ["بورڈ پر نقطے بنائیں، بچے گن کر عدد بتائیں۔", "عدد کے ساتھ اتنے ہی نقطے بنائیں۔"],
-      "abstract_ur": ["بورڈ پر عدد لکھیں، بچے پڑھیں۔", "دو عدد لکھیں، بچے بتائیں کون سا بڑا ہے۔"],
-      "check_ur": "بچہ پانچ عدد پہچان لے اور 9 تک صحیح گن لے تو 10 سے 99 پر جائیں۔"
+      "concrete_ur": [
+        "بچوں کو کنکر دیں۔ ایک ایک کنکر پر انگلی رکھ کر گنوائیں۔",
+        "عدد بولیں، بچے اتنے کنکر الگ کریں۔"
+      ],
+      "pictorial_ur": [
+        "بورڈ پر نقطے بنائیں، بچے گن کر عدد بتائیں۔",
+        "عدد کے ساتھ اتنے ہی نقطے بنائیں۔"
+      ],
+      "abstract_ur": [
+        "بورڈ پر عدد لکھیں، بچے پڑھیں۔",
+        "دو عدد لکھیں، بچے بتائیں کون سا بڑا ہے۔"
+      ],
+      "check_ur": "بچہ پانچ عدد پہچان لے اور 9 تک صحیح گن لے تو 10 سے 99 پر جائیں۔",
+      "materials_en": "Pebbles, sticks, board",
+      "concrete_en": [
+        "Give children pebbles. Count them by touching each one.",
+        "Say a number; children set aside that many pebbles."
+      ],
+      "pictorial_en": [
+        "Draw dots on the board; children count and say the number.",
+        "Draw the same number of dots next to each numeral."
+      ],
+      "abstract_en": [
+        "Write a numeral on the board; children read it.",
+        "Write two numbers; children say which is bigger."
+      ],
+      "check_en": "When a child recognises five numbers and counts to 9 correctly, move on to 10-99."
     },
     "N2": {
-      "objective_ur": "بچے 10 سے 99 تک اعداد پڑھ سکیں اور دہائی اکائی سمجھیں۔", "objective_en": "Read 10-99 and understand tens and ones.", "minutes": 25,
+      "objective_ur": "بچے 10 سے 99 تک اعداد پڑھ سکیں اور دہائی اکائی سمجھیں۔",
+      "objective_en": "Read 10-99 and understand tens and ones.",
+      "minutes": 25,
       "materials_ur": "تیلیاں، ربڑ بینڈ",
-      "concrete_ur": ["دس تیلیوں کا بنڈل بنائیں: یہ ایک دہائی ہے۔", "بنڈل اور کھلی تیلیوں سے 34 بنائیں: 3 بنڈل اور 4 تیلیاں۔"],
-      "pictorial_ur": ["بورڈ پر دہائی کے لیے لمبی لکیر اور اکائی کے لیے نقطہ بنائیں۔", "تصویر دیکھ کر بچے عدد بتائیں۔"],
-      "abstract_ur": ["بورڈ پر دہائی اکائی کا خانہ بنا کر عدد لکھیں۔", "47 اور 74 لکھ کر فرق پوچھیں۔"],
-      "check_ur": "بچہ پانچ دو ہندسی اعداد پڑھ لے اور 47 اور 74 کا فرق بتا دے تو آگے بڑھیں۔"
+      "concrete_ur": [
+        "دس تیلیوں کا بنڈل بنائیں: یہ ایک دہائی ہے۔",
+        "بنڈل اور کھلی تیلیوں سے 34 بنائیں: 3 بنڈل اور 4 تیلیاں۔"
+      ],
+      "pictorial_ur": [
+        "بورڈ پر دہائی کے لیے لمبی لکیر اور اکائی کے لیے نقطہ بنائیں۔",
+        "تصویر دیکھ کر بچے عدد بتائیں۔"
+      ],
+      "abstract_ur": [
+        "بورڈ پر دہائی اکائی کا خانہ بنا کر عدد لکھیں۔",
+        "47 اور 74 لکھ کر فرق پوچھیں۔"
+      ],
+      "check_ur": "بچہ پانچ دو ہندسی اعداد پڑھ لے اور 47 اور 74 کا فرق بتا دے تو آگے بڑھیں۔",
+      "materials_en": "Sticks, rubber bands",
+      "concrete_en": [
+        "Make a bundle of ten sticks: this is one ten.",
+        "Make 34 with bundles and loose sticks: 3 bundles and 4 sticks."
+      ],
+      "pictorial_en": [
+        "On the board, draw a long line for a ten and a dot for a one.",
+        "Children say the number from the picture."
+      ],
+      "abstract_en": [
+        "Draw a tens-and-ones table on the board and write numbers in it.",
+        "Write 47 and 74 and ask what the difference is."
+      ],
+      "check_en": "When a child reads five 2-digit numbers and explains 47 vs 74, move on."
     },
     "N3": {
-      "objective_ur": "بچے 100 سے 999 تک اعداد پڑھ سکیں۔", "objective_en": "Read numbers 100-999.", "minutes": 25,
+      "objective_ur": "بچے 100 سے 999 تک اعداد پڑھ سکیں۔",
+      "objective_en": "Read numbers 100-999.",
+      "minutes": 25,
       "materials_ur": "کاغذ کی پٹیاں (سو، دس، ایک)",
-      "concrete_ur": ["دس بنڈلوں کو ملا کر ایک بڑا بنڈل بنائیں: یہ سو ہے۔", "پٹیوں سے 253 بنائیں: 2 سو، 5 دس، 3 ایک۔"],
-      "pictorial_ur": ["بورڈ پر سو کے لیے چوکور، دس کے لیے لکیر اور ایک کے لیے نقطہ بنائیں۔", "تصویر سے عدد پڑھوائیں۔"],
-      "abstract_ur": ["سینکڑے، دہائی، اکائی کا خانہ بنا کر عدد لکھیں۔", "صفر والے عدد پڑھوائیں جیسے 105 اور 150۔"],
-      "check_ur": "بچہ پانچ تین ہندسی اعداد صحیح پڑھ لے، جن میں صفر والا عدد بھی ہو۔"
+      "concrete_ur": [
+        "دس بنڈلوں کو ملا کر ایک بڑا بنڈل بنائیں: یہ سو ہے۔",
+        "پٹیوں سے 253 بنائیں: 2 سو، 5 دس، 3 ایک۔"
+      ],
+      "pictorial_ur": [
+        "بورڈ پر سو کے لیے چوکور، دس کے لیے لکیر اور ایک کے لیے نقطہ بنائیں۔",
+        "تصویر سے عدد پڑھوائیں۔"
+      ],
+      "abstract_ur": [
+        "سینکڑے، دہائی، اکائی کا خانہ بنا کر عدد لکھیں۔",
+        "صفر والے عدد پڑھوائیں جیسے 105 اور 150۔"
+      ],
+      "check_ur": "بچہ پانچ تین ہندسی اعداد صحیح پڑھ لے، جن میں صفر والا عدد بھی ہو۔",
+      "materials_en": "Paper strips (hundred, ten, one)",
+      "concrete_en": [
+        "Join ten bundles into one big bundle: this is a hundred.",
+        "Make 253 with strips: 2 hundreds, 5 tens, 3 ones."
+      ],
+      "pictorial_en": [
+        "On the board, draw a square for a hundred, a line for a ten and a dot for a one.",
+        "Children read the number from the picture."
+      ],
+      "abstract_en": [
+        "Draw a hundreds, tens and ones table and write numbers in it.",
+        "Practise numbers with zeros, like 105 and 150."
+      ],
+      "check_en": "When a child reads five 3-digit numbers correctly, including one with a zero."
     },
     "N4": {
-      "objective_ur": "بچے دو ہندسی اعداد بغیر حاصل کے جمع کر سکیں۔", "objective_en": "Add 2-digit numbers without carrying.", "minutes": 25,
+      "objective_ur": "بچے دو ہندسی اعداد بغیر حاصل کے جمع کر سکیں۔",
+      "objective_en": "Add 2-digit numbers without carrying.",
+      "minutes": 25,
       "materials_ur": "تیلیاں، ربڑ بینڈ، بورڈ",
-      "concrete_ur": ["23 اور 14 تیلیوں سے بنائیں۔", "پہلے کھلی تیلیاں ملائیں، پھر بنڈل ملائیں اور گنیں۔"],
-      "pictorial_ur": ["بورڈ پر لکیروں اور نقطوں سے دونوں عدد بنائیں۔", "نقطے اور لکیریں الگ الگ گن کر جواب لکھیں۔"],
-      "abstract_ur": ["عدد اوپر نیچے لکھیں، اکائیاں اکائیوں کے نیچے۔", "پہلے اکائیاں جمع کریں، پھر دہائیاں۔"],
-      "check_ur": "بچہ پانچ میں سے چار سوال صحیح کر لے تو حاصل والی جمع پر جائیں۔"
+      "concrete_ur": [
+        "23 اور 14 تیلیوں سے بنائیں۔",
+        "پہلے کھلی تیلیاں ملائیں، پھر بنڈل ملائیں اور گنیں۔"
+      ],
+      "pictorial_ur": [
+        "بورڈ پر لکیروں اور نقطوں سے دونوں عدد بنائیں۔",
+        "نقطے اور لکیریں الگ الگ گن کر جواب لکھیں۔"
+      ],
+      "abstract_ur": [
+        "عدد اوپر نیچے لکھیں، اکائیاں اکائیوں کے نیچے۔",
+        "پہلے اکائیاں جمع کریں، پھر دہائیاں۔"
+      ],
+      "check_ur": "بچہ پانچ میں سے چار سوال صحیح کر لے تو حاصل والی جمع پر جائیں۔",
+      "materials_en": "Sticks, rubber bands, board",
+      "concrete_en": [
+        "Make 23 and 14 with sticks.",
+        "Join the loose sticks first, then the bundles, and count."
+      ],
+      "pictorial_en": [
+        "Draw both numbers on the board with lines and dots.",
+        "Count dots and lines separately and write the answer."
+      ],
+      "abstract_en": [
+        "Write the numbers one above the other, ones under ones.",
+        "Add the ones first, then the tens."
+      ],
+      "check_en": "When a child gets four out of five right, move on to addition with carrying."
     },
     "N5": {
-      "objective_ur": "بچے حاصل والی جمع کر سکیں۔", "objective_en": "Add 2-digit numbers with carrying.", "minutes": 30,
+      "objective_ur": "بچے حاصل والی جمع کر سکیں۔",
+      "objective_en": "Add 2-digit numbers with carrying.",
+      "minutes": 30,
       "materials_ur": "تیلیاں، ربڑ بینڈ، بورڈ",
-      "concrete_ur": ["38 اور 47 تیلیوں سے بنائیں۔ کھلی تیلیاں ملائیں: 15 بن گئیں۔", "15 میں سے 10 کا بنڈل بنائیں اور بنڈلوں میں رکھ دیں۔"],
-      "pictorial_ur": ["بورڈ پر نقطے بنائیں، دس نقطوں کے گرد دائرہ لگا کر دہائی میں لے جائیں۔", "حاصل کے لیے دہائی کے اوپر چھوٹا سا 1 لکھیں۔"],
-      "abstract_ur": ["تین سوال مل کر حل کریں، ہر بار پوچھیں: کیا اکائیاں 10 سے زیادہ ہیں؟", "بچے جوڑیوں میں ایک دوسرے کا جواب جانچیں۔"],
-      "check_ur": "بچہ پانچ میں سے چار حاصل والے سوال صحیح کر لے تو مہارت مکمل ہے۔"
+      "concrete_ur": [
+        "38 اور 47 تیلیوں سے بنائیں۔ کھلی تیلیاں ملائیں: 15 بن گئیں۔",
+        "15 میں سے 10 کا بنڈل بنائیں اور بنڈلوں میں رکھ دیں۔"
+      ],
+      "pictorial_ur": [
+        "بورڈ پر نقطے بنائیں، دس نقطوں کے گرد دائرہ لگا کر دہائی میں لے جائیں۔",
+        "حاصل کے لیے دہائی کے اوپر چھوٹا سا 1 لکھیں۔"
+      ],
+      "abstract_ur": [
+        "تین سوال مل کر حل کریں، ہر بار پوچھیں: کیا اکائیاں 10 سے زیادہ ہیں؟",
+        "بچے جوڑیوں میں ایک دوسرے کا جواب جانچیں۔"
+      ],
+      "check_ur": "بچہ پانچ میں سے چار حاصل والے سوال صحیح کر لے تو مہارت مکمل ہے۔",
+      "materials_en": "Sticks, rubber bands, board",
+      "concrete_en": [
+        "Make 38 and 47 with sticks. Join the loose sticks: that makes 15.",
+        "Bundle 10 of the 15 and move the bundle to the tens."
+      ],
+      "pictorial_en": [
+        "Draw dots on the board, circle ten of them and move them to the tens.",
+        "Write a small 1 above the tens to show the carry."
+      ],
+      "abstract_en": [
+        "Solve three problems together, asking each time: are the ones 10 or more?",
+        "Children check each other's answers in pairs."
+      ],
+      "check_en": "When a child gets four out of five carrying problems right, the skill is mastered."
     },
     "N6": {
-      "objective_ur": "بچے بغیر ادھار کے تفریق کر سکیں۔", "objective_en": "Subtract 2-digit numbers without borrowing.", "minutes": 25,
+      "objective_ur": "بچے بغیر ادھار کے تفریق کر سکیں۔",
+      "objective_en": "Subtract 2-digit numbers without borrowing.",
+      "minutes": 25,
       "materials_ur": "کنکر یا تیلیاں",
-      "concrete_ur": ["58 تیلیاں بنائیں اور 23 ہٹا دیں۔ باقی گنیں۔", "پہلے کھلی تیلیاں ہٹائیں، پھر بنڈل۔"],
-      "pictorial_ur": ["بورڈ پر نقطے اور لکیریں بنائیں، ہٹانے والی پر کراس لگائیں۔", "بچی ہوئی گن کر جواب لکھیں۔"],
-      "abstract_ur": ["عدد اوپر نیچے لکھیں۔ اوپر والے سے نیچے والا گھٹائیں۔", "جواب کو جمع سے جانچیں: جواب + نیچے والا = اوپر والا۔"],
-      "check_ur": "بچہ پانچ میں سے چار سوال صحیح کر لے تو ادھار والی تفریق پر جائیں۔"
+      "concrete_ur": [
+        "58 تیلیاں بنائیں اور 23 ہٹا دیں۔ باقی گنیں۔",
+        "پہلے کھلی تیلیاں ہٹائیں، پھر بنڈل۔"
+      ],
+      "pictorial_ur": [
+        "بورڈ پر نقطے اور لکیریں بنائیں، ہٹانے والی پر کراس لگائیں۔",
+        "بچی ہوئی گن کر جواب لکھیں۔"
+      ],
+      "abstract_ur": [
+        "عدد اوپر نیچے لکھیں۔ اوپر والے سے نیچے والا گھٹائیں۔",
+        "جواب کو جمع سے جانچیں: جواب + نیچے والا = اوپر والا۔"
+      ],
+      "check_ur": "بچہ پانچ میں سے چار سوال صحیح کر لے تو ادھار والی تفریق پر جائیں۔",
+      "materials_en": "Pebbles or sticks",
+      "concrete_en": [
+        "Make 58 with sticks and take away 23. Count what is left.",
+        "Take away the loose sticks first, then the bundles."
+      ],
+      "pictorial_en": [
+        "Draw dots and lines on the board and cross out the ones taken away.",
+        "Count what is left and write the answer."
+      ],
+      "abstract_en": [
+        "Write the numbers one above the other. Take the bottom from the top.",
+        "Check the answer with addition: answer + bottom = top."
+      ],
+      "check_en": "When a child gets four out of five right, move on to subtraction with borrowing."
     },
     "N7": {
-      "objective_ur": "بچے ادھار والی تفریق کر سکیں۔", "objective_en": "Subtract 2-digit numbers with borrowing.", "minutes": 30,
+      "objective_ur": "بچے ادھار والی تفریق کر سکیں۔",
+      "objective_en": "Subtract 2-digit numbers with borrowing.",
+      "minutes": 30,
       "materials_ur": "تیلیاں، ربڑ بینڈ",
-      "concrete_ur": ["62 تیلیاں بنائیں۔ 7 ہٹانی ہیں مگر کھلی صرف 2 ہیں۔", "ایک بنڈل کھولیں: اب 12 کھلی تیلیاں ہیں اور 5 بنڈل۔ اب ہٹائیں۔"],
-      "pictorial_ur": ["بورڈ پر ایک دہائی کی لکیر کاٹ کر دس نقطے بنائیں۔", "دہائی کا ہندسہ کاٹ کر ایک کم لکھیں۔"],
-      "abstract_ur": ["ہر سوال میں پوچھیں: کیا اوپر والا ہندسہ چھوٹا ہے؟ ہاں تو ادھار لیں۔", "بچے جواب کو جمع سے جانچیں۔"],
-      "check_ur": "بچہ پانچ میں سے چار ادھار والے سوال صحیح کر لے تو مہارت مکمل ہے۔"
+      "concrete_ur": [
+        "62 تیلیاں بنائیں۔ 7 ہٹانی ہیں مگر کھلی صرف 2 ہیں۔",
+        "ایک بنڈل کھولیں: اب 12 کھلی تیلیاں ہیں اور 5 بنڈل۔ اب ہٹائیں۔"
+      ],
+      "pictorial_ur": [
+        "بورڈ پر ایک دہائی کی لکیر کاٹ کر دس نقطے بنائیں۔",
+        "دہائی کا ہندسہ کاٹ کر ایک کم لکھیں۔"
+      ],
+      "abstract_ur": [
+        "ہر سوال میں پوچھیں: کیا اوپر والا ہندسہ چھوٹا ہے؟ ہاں تو ادھار لیں۔",
+        "بچے جواب کو جمع سے جانچیں۔"
+      ],
+      "check_ur": "بچہ پانچ میں سے چار ادھار والے سوال صحیح کر لے تو مہارت مکمل ہے۔",
+      "materials_en": "Sticks, rubber bands",
+      "concrete_en": [
+        "Make 62 with sticks. We need to take away 7, but there are only 2 loose sticks.",
+        "Open one bundle: now there are 12 loose sticks and 5 bundles. Now take away."
+      ],
+      "pictorial_en": [
+        "On the board, cross out one ten and draw ten dots instead.",
+        "Cross out the tens digit and write one less."
+      ],
+      "abstract_en": [
+        "In every problem ask: is the top digit smaller? If yes, borrow.",
+        "Children check their answers with addition."
+      ],
+      "check_en": "When a child gets four out of five borrowing problems right, the skill is mastered."
     },
     "N8": {
-      "objective_ur": "بچے ضرب کو بار بار جمع کے طور پر سمجھیں اور پہاڑے استعمال کریں۔", "objective_en": "Understand multiplication as repeated addition.", "minutes": 30,
+      "objective_ur": "بچے ضرب کو بار بار جمع کے طور پر سمجھیں اور پہاڑے استعمال کریں۔",
+      "objective_en": "Understand multiplication as repeated addition.",
+      "minutes": 30,
       "materials_ur": "کنکر",
-      "concrete_ur": ["کنکروں کی 3 قطاریں بنائیں، ہر قطار میں 4 کنکر۔", "گنیں: 4، 8، 12۔ یعنی 3 × 4 = 12۔"],
-      "pictorial_ur": ["بورڈ پر نقطوں کی قطاریں بنائیں۔", "قطاریں گن کر ضرب کا جملہ لکھیں۔"],
-      "abstract_ur": ["ایک پہاڑا مل کر بولیں اور لکھیں۔", "پہاڑے سے تین سوال پوچھیں، بچے جواب دیں۔"],
-      "check_ur": "بچہ 2 سے 5 کے پہاڑوں کے پانچ میں سے چار سوال صحیح کر لے۔"
+      "concrete_ur": [
+        "کنکروں کی 3 قطاریں بنائیں، ہر قطار میں 4 کنکر۔",
+        "گنیں: 4، 8، 12۔ یعنی 3 × 4 = 12۔"
+      ],
+      "pictorial_ur": [
+        "بورڈ پر نقطوں کی قطاریں بنائیں۔",
+        "قطاریں گن کر ضرب کا جملہ لکھیں۔"
+      ],
+      "abstract_ur": [
+        "ایک پہاڑا مل کر بولیں اور لکھیں۔",
+        "پہاڑے سے تین سوال پوچھیں، بچے جواب دیں۔"
+      ],
+      "check_ur": "بچہ 2 سے 5 کے پہاڑوں کے پانچ میں سے چار سوال صحیح کر لے۔",
+      "materials_en": "Pebbles",
+      "concrete_en": [
+        "Make 3 rows of pebbles with 4 in each row.",
+        "Count: 4, 8, 12. So 3 × 4 = 12."
+      ],
+      "pictorial_en": [
+        "Draw rows of dots on the board.",
+        "Count the rows and write the multiplication sentence."
+      ],
+      "abstract_en": [
+        "Say and write one times table together.",
+        "Ask three questions from the table; children answer."
+      ],
+      "check_en": "When a child gets four out of five questions from the 2-5 times tables right."
     },
     "N9": {
-      "objective_ur": "بچے برابر بانٹ کر تقسیم کر سکیں۔", "objective_en": "Divide by sharing equally.", "minutes": 30,
+      "objective_ur": "بچے برابر بانٹ کر تقسیم کر سکیں۔",
+      "objective_en": "Divide by sharing equally.",
+      "minutes": 30,
       "materials_ur": "کنکر یا تیلیاں",
-      "concrete_ur": ["12 کنکر 3 بچوں میں برابر بانٹیں: ایک ایک کر کے دیں۔", "ہر بچے کو کتنے ملے؟ 12 ÷ 3 = 4۔"],
-      "pictorial_ur": ["بورڈ پر 3 دائرے بنائیں اور نقطے باری باری بانٹیں۔", "ایک دائرے کے نقطے گن کر جواب لکھیں۔"],
-      "abstract_ur": ["تقسیم کو ضرب سے جوڑیں: 4 × 3 = 12 تو 12 ÷ 3 = 4۔", "تین سوال حل کر کے ضرب سے جانچیں۔"],
-      "check_ur": "بچہ پانچ میں سے چار تقسیم کے سوال صحیح کر لے۔"
+      "concrete_ur": [
+        "12 کنکر 3 بچوں میں برابر بانٹیں: ایک ایک کر کے دیں۔",
+        "ہر بچے کو کتنے ملے؟ 12 ÷ 3 = 4۔"
+      ],
+      "pictorial_ur": [
+        "بورڈ پر 3 دائرے بنائیں اور نقطے باری باری بانٹیں۔",
+        "ایک دائرے کے نقطے گن کر جواب لکھیں۔"
+      ],
+      "abstract_ur": [
+        "تقسیم کو ضرب سے جوڑیں: 4 × 3 = 12 تو 12 ÷ 3 = 4۔",
+        "تین سوال حل کر کے ضرب سے جانچیں۔"
+      ],
+      "check_ur": "بچہ پانچ میں سے چار تقسیم کے سوال صحیح کر لے۔",
+      "materials_en": "Pebbles or sticks",
+      "concrete_en": [
+        "Share 12 pebbles equally among 3 children, one at a time.",
+        "How many does each child get? 12 ÷ 3 = 4."
+      ],
+      "pictorial_en": [
+        "Draw 3 circles on the board and share dots into them in turn.",
+        "Count the dots in one circle and write the answer."
+      ],
+      "abstract_en": [
+        "Link division to multiplication: 4 × 3 = 12, so 12 ÷ 3 = 4.",
+        "Solve three problems and check them with multiplication."
+      ],
+      "check_en": "When a child gets four out of five division problems right."
     },
     "N10": {
-      "objective_ur": "بچے روزمرہ کے سوال پڑھ کر جمع یا تفریق چن سکیں۔", "objective_en": "Solve everyday word problems.", "minutes": 30,
+      "objective_ur": "بچے روزمرہ کے سوال پڑھ کر جمع یا تفریق چن سکیں۔",
+      "objective_en": "Solve everyday word problems.",
+      "minutes": 30,
       "materials_ur": "کنکر، بورڈ",
-      "concrete_ur": ["سوال کی اداکاری کریں: علی کے پاس 25 ٹافیاں ہیں، 9 بہن کو دیں۔", "کنکروں سے یہی کر کے جواب نکالیں۔"],
-      "pictorial_ur": ["سوال کی آسان تصویر بنائیں: کتنے تھے، کتنے گئے؟", "اہم الفاظ کے نیچے لکیر لگائیں: دے دیں، چلے گئے، اور۔"],
-      "abstract_ur": ["بچے بتائیں جمع ہے یا تفریق، پھر حل کریں۔", "بچے خود ایک سوال بنائیں اور دوسرے حل کریں۔"],
-      "check_ur": "بچہ تین میں سے دو سوال صحیح عمل کے ساتھ حل کر لے۔"
+      "concrete_ur": [
+        "سوال کی اداکاری کریں: علی کے پاس 25 ٹافیاں ہیں، 9 بہن کو دیں۔",
+        "کنکروں سے یہی کر کے جواب نکالیں۔"
+      ],
+      "pictorial_ur": [
+        "سوال کی آسان تصویر بنائیں: کتنے تھے، کتنے گئے؟",
+        "اہم الفاظ کے نیچے لکیر لگائیں: دے دیں، چلے گئے، اور۔"
+      ],
+      "abstract_ur": [
+        "بچے بتائیں جمع ہے یا تفریق، پھر حل کریں۔",
+        "بچے خود ایک سوال بنائیں اور دوسرے حل کریں۔"
+      ],
+      "check_ur": "بچہ تین میں سے دو سوال صحیح عمل کے ساتھ حل کر لے۔",
+      "materials_en": "Pebbles, board",
+      "concrete_en": [
+        "Act out the problem: Ali has 25 sweets and gives 9 to his sister.",
+        "Do the same with pebbles to find the answer."
+      ],
+      "pictorial_en": [
+        "Draw a simple picture of the problem: how many were there, how many went?",
+        "Underline the key words: gave away, left, more."
+      ],
+      "abstract_en": [
+        "Children say whether it is addition or subtraction, then solve it.",
+        "Children write their own problem and others solve it."
+      ],
+      "check_en": "When a child solves two out of three problems with the right operation."
     }
   }
 }

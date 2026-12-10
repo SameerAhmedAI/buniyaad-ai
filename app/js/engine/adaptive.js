@@ -24,7 +24,8 @@ export class AdaptiveDiagnostic {
   record(itemId, correct) {
     const sid = this.items[itemId].skill_id;
     const p = getParams(this.params, sid);
-    this.posterior[sid] = updatePosterior(this.posterior[sid], !!correct, p.p_slip, p.p_guess);
+    const guess = this.items[itemId].guess ?? p.p_guess; // e.g. 0.25 for a 4-option choice
+    this.posterior[sid] = updatePosterior(this.posterior[sid], !!correct, p.p_slip, guess);
     this.asked[sid].push(itemId);
     this.nItems += 1;
     if (this.status[sid] === null) this._maybeResolve(sid);

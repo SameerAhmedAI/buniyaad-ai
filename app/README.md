@@ -21,11 +21,14 @@ js/main.js                entry point
 js/app.js                 router, bottom nav, startup
 js/state.js               bundle loading, server check, API helper
 js/db.js, js/data.js      IndexedDB storage and data helpers (all data stays on the device)
-js/ui.js                  DOM helpers, bilingual labels, skill map (SVG)
+js/ui.js                  DOM helpers, labels, skill map (SVG)
+js/i18n.js                language switch: English, Urdu or both (t(), L(), setLang())
 js/engine/                JS port of the Python engine: graph, BKT, adaptive diagnostic, grouping
-js/screens/               home (class list), diagnose, child, dashboard, group, practice, settings
+js/screens/               welcome (role picker), student (student dashboard), home (class list), diagnose,
+                          child, dashboard (teacher), group, practice, settings
+js/assignments.js         teacher -> student tasks: assign, pending list, auto-complete, seen/new
 js/learning.js            per-child practice progress, mastery, spaced review, error counts
-js/features/              optional features that register through hooks (learning system, AI)
+js/features/              optional features that register through hooks (roles, learning system, AI, demo)
 ```
 
 ## Engine parity
@@ -35,10 +38,17 @@ python -m tests.test_parity             # diagnostic + grouping
 python -m tests.test_practice_parity    # exercise generation + mastery (same seed -> same items)
 ```
 
+## Roles
+- **Teacher:** Dashboard, Class, Settings, every child page and group. Assigns retests and practice.
+- **Student:** only their own dashboard (`#/me`), their tests and their practice; other routes redirect.
+- The role chip in the top bar switches user. Set a teacher PIN in Settings to protect the teacher area.
+
 ## Screens
 1. **Class list:** add children (name, class), start or redo a diagnostic.
-2. **Diagnostic:** one stimulus at a time; the child answers aloud and the teacher taps ✓ or ✗. Undo supported.
-   Progress is saved after every tap, so a closed tab resumes where it stopped.
+2. **Diagnostic:** the child answers on screen and the app checks it: tap 1 of 4 options (letters, words,
+   numbers, reading questions) or type on a number pad (arithmetic, word problems). Story read-aloud is marked
+   by a listener, or scored by Gemini from the mic when online. No right/wrong is shown during the test.
+   Undo supported; progress is saved after every answer, so a closed tab resumes where it stopped.
 3. **Child result:** stats, "teach this first" (earliest gap per area), skill map, history.
 4. **Dashboard:** class stats, groups per area by earliest gap, children 2+ grades behind, heatmap.
 5. **Group page:** members, lesson card (concrete → pictorial → abstract), the group's common mistakes,
@@ -56,6 +66,12 @@ Shown only when the server is reachable and has a Gemini key; hidden otherwise.
 - parent and teacher notes on the child page, with WhatsApp share
 - AI stories in settings: generated, reviewed and approved by the teacher before entering practice
 Microphone recording needs `localhost` or HTTPS.
+
+## Languages
+The UI runs in English (default), Urdu, or both, switched from the top bar or Settings. In code, use
+`t("اردو", "English")` for UI text and `L(obj, "field")` for content with `field_ur` / `field_en` versions.
+English mode switches the page to left-to-right. Children's reading content (letters, words, sentences,
+stories) stays Urdu in every mode; numeracy prompts, hints, lesson cards and activities have English versions.
 
 ## Adding features
 Screens expose extension hooks (`childActionHooks`, `groupSectionHooks`, `settingsHooks`) and `addRoute()` in

@@ -4,10 +4,12 @@
 import { h, header, toast } from "../ui.js";
 import { db } from "../db.js";
 import { state } from "../state.js";
+import { t, L, skillLabel, domainLabel } from "../i18n.js";
 import { buildSession, hintFor } from "../engine/practice.js";
 import { applySession, currentTargets, getProgress, newSeed, reviewsDue, saveProgress, skillState } from "../learning.js";
+import { completeMatching } from "../assignments.js";
 
-// Extension point: Phase 3 adds read-aloud recording for read_aloud items.
+// Extension point: Phase 3 adds read-aloud recording for read_aloud items. (item, mark, ctx) -> element
 export const readAloudHooks = [];
 
 export async function practiceScreen(childId, domain) {
@@ -18,13 +20,17 @@ export async function practiceScreen(childId, domain) {
   const targets = await currentTargets(childId, progress);
   const target = targets[domain];
   const main = h("main", { class: "practice" });
+  const home = state.role === "student" ? "#/me" : `#/child/${childId}`;
+  const title = (en) => header(child.name, `${child.name} · ${en}`, home);
+  const sep = state.lang === "en" ? ", " : "، ";
 
   if (!target) {
     return h(
       "main",
       {},
-      header(child.name, "Practice", `#/child/${childId}`),
-      h("section", { class: "card center" }, h("p", { class: "big-emoji" }, "🌟"), h("p", {}, `${g.raw.domains[domain].name_ur} کی سب مہارتیں مکمل! · All skills in this area mastered.`))
+      title("Practice"),
+      h("section", { class: "card center" }, h("p", { class: "big-emoji" }, "🌟"),
+        h("p", {}, t(`${g.raw.domains[domain].name_ur} کی سب مہارتیں مکمل!`, `All ${g.raw.domains[domain].name_en} skills mastered!`)))
     );
   }
 
@@ -37,18 +43,18 @@ export async function practiceScreen(childId, domain) {
 
   const intro = () => {
     main.replaceChildren(
-      header(child.name, mode === "check" ? "Mastery check" : "Practice", `#/child/${childId}`),
+      title(mode === "check" ? "Mastery check" : "Practice"),
       h(
         "section",
         { class: "card center" },
-        h("p", { class: "muted" }, mode === "check" ? "مہارت کی جانچ · Mastery check" : "مشق · Practice"),
-        h("h2", {}, g.skills[target].name_ur),
-        h("p", { class: "muted" }, g.skills[target].name_en),
+        h("p", { class: "muted" }, mode === "check" ? t("مہارت کی جانچ", "Mastery check") : t("مشق", "Practice")),
+        h("h2", {}, skillLabel(g.skills[target])),
+        state.lang === "both" ? h("p", { class: "muted" }, g.skills[target].name_en) : null,
         mode === "check"
-          ? h("p", {}, "5 سوال، کوئی اشارہ نہیں۔ 4 صحیح ہوں تو مہارت مکمل! · 5 questions, no hints. 4 correct = mastered.")
-          : h("p", {}, `${items.length} سوال۔ غلطی ہو تو اشارہ ملے گا۔ · ${items.length} questions with hints.`),
-        reviews.length ? h("p", { class: "muted" }, `دہرائی: ${reviews.map((s) => g.skills[s].name_ur).join("، ")} · includes review`) : null,
-        h("button", { class: "btn big", onclick: () => show() }, "شروع کریں ▶")
+          ? h("p", {}, t("5 سوال، کوئی اشارہ نہیں۔ 4 صحیح ہوں تو مہارت مکمل!", "5 questions, no hints. 4 correct = mastered."))
+          : h("p", {}, t(`${items.length} سوال۔ غلطی ہو تو اشارہ ملے گا۔`, `${items.length} questions. Mistakes get a hint.`)),
+        reviews.length ? h("p", { class: "muted" }, `${t("دہرائی", "Review")}: ${reviews.map((s) => skillLabel(g.skills[s])).join(sep)}`) : null,
+        h("button", { class: "btn big start", onclick: () => show() }, t("شروع کریں ▶", "Start ▶"))
       )
     );
   };
@@ -57,10 +63,11 @@ export async function practiceScreen(childId, domain) {
     if (i >= items.length) return finish();
     const it = items[i];
     const numeric = it.dir === "ltr";
+    const stimulus = state.lang === "en" && it.stimulus_en ? it.stimulus_en : it.stimulus;
     let answered = false;
 
     const optionButtons = it.options.map((o) =>
-      h("button", { class: `option ${numeric ? "numeric" : ""}`, dir: numeric ? "ltr" : "rtl", "data-c": o.correct ? "1" : null, onclick: (e) => pick(o, e.currentTarget) }, o.text)
+      h("button", { class: `option ${numeric ? "numeric" : ""}`, dir: numeric ? "ltr" : "rtl", "data-c": o.correct ? "1" : null, onclick: (e) => pick(o, e.currentTarget) }, optionText(o))
     );
     const feedback = h("div", { class: "feedback" });
 
@@ -81,8 +88,8 @@ export async function practiceScreen(childId, domain) {
         if (mode === "practice") {
           const hint = hintFor(o, state.bundle.error_catalog.errors);
           feedback.replaceChildren(
-            h("div", { class: "hint" }, h("p", { class: "hint-ur" }, "💡 ", hint.hint_ur), h("p", { class: "en" }, hint.hint_en)),
-            h("button", { class: "btn", onclick: next }, "اگلا ◀ · Next")
+            h("div", { class: "hint" }, h("p", { class: "hint-ur" }, "💡 ", L(hint, "hint")), state.lang === "both" ? h("p", { class: "en" }, hint.hint_en) : null),
+            h("button", { class: "btn", onclick: next }, t("اگلا ◀", "Next ▶"))
           );
         } else {
           setTimeout(next, 700);
@@ -95,16 +102,16 @@ export async function practiceScreen(childId, domain) {
     };
 
     main.replaceChildren(
-      header(child.name, `${mode === "check" ? "Check" : "Practice"} · ${i + 1}/${items.length}`, `#/child/${childId}`),
+      title(`${mode === "check" ? "Check" : "Practice"} · ${i + 1}/${items.length}`),
       h("div", { class: "dots" }, items.map((_, k) => h("span", { class: k < i ? (answers[k].correct ? "dot ok" : "dot no") : k === i ? "dot now" : "dot" }))),
       h(
         "section",
         { class: "card stimulus-card" },
-        it.review ? h("span", { class: "chip notyet small" }, "دہرائی · Review") : null,
-        h("p", { class: "instruction" }, it.prompt_ur),
-        it.helper_ur ? h("p", { class: "helper" }, "👩‍🏫 مددگار: ", h("strong", {}, it.helper_ur)) : null,
-        it.text ? h("p", { class: "ref-text story" }, it.text) : null,
-        it.stimulus ? h("div", { class: `stimulus ${numeric ? "numeric" : ""} len-${Math.min(4, Math.ceil(it.stimulus.length / 40))}`, dir: numeric ? "ltr" : "rtl" }, it.stimulus) : null,
+        it.review ? h("span", { class: "chip notyet small" }, t("دہرائی", "Review")) : null,
+        h("p", { class: "instruction" }, L(it, "prompt")),
+        it.helper_ur ? h("p", { class: "helper" }, `👩‍🏫 ${t("مددگار", "Helper")}: `, h("strong", {}, L(it, "helper"))) : null,
+        it.text ? h("p", { class: "ref-text story", dir: "rtl" }, it.text) : null,
+        stimulus ? h("div", { class: `stimulus ${numeric ? "numeric" : ""} len-${Math.min(4, Math.ceil(stimulus.length / 40))}`, dir: numeric ? "ltr" : state.lang === "en" && it.stimulus_en ? "ltr" : "rtl" }, stimulus) : null,
         it.kind === "read_aloud" ? readAloudHooks.map((fn) => fn(it, (correct) => pick(it.options[correct ? 0 : 1], optionButtons[correct ? 0 : 1]), { childId, progress })) : null
       ),
       h("div", { class: `options n${optionButtons.length}` }, optionButtons),
@@ -115,26 +122,37 @@ export async function practiceScreen(childId, domain) {
   const finish = async () => {
     const summary = applySession(progress, target, mode, answers);
     await saveProgress(progress);
+    await completeMatching(childId, "practice", { domain });
     const nextTargets = await currentTargets(childId, progress);
     const stars = summary.total ? Math.round((3 * summary.correct) / summary.total) : 0;
     let message;
     if (mode === "check" && summary.passed) {
-      message = [h("p", { class: "big-emoji" }, "🏆"), h("h2", {}, "نئی مہارت مکمل!"), h("p", { class: "muted" }, "New skill mastered!"),
-        nextTargets[domain] ? h("p", {}, "اگلی مہارت: ", h("strong", {}, g.skills[nextTargets[domain]].name_ur)) : h("p", {}, "اس حصے کی سب مہارتیں مکمل!")];
-      toast("شاباش! 🌟");
+      message = [
+        h("p", { class: "big-emoji" }, "🏆"),
+        h("h2", { class: "mastered-title" }, t("نئی مہارت مکمل!", "New skill mastered!")),
+        nextTargets[domain]
+          ? h("p", {}, `${t("اگلی مہارت", "Next skill")}: `, h("strong", {}, skillLabel(g.skills[nextTargets[domain]])))
+          : h("p", {}, t("اس حصے کی سب مہارتیں مکمل!", `All ${domainLabel(g.raw.domains[domain])} skills mastered!`)),
+      ];
+      toast(t("شاباش! 🌟", "Well done! 🌟"));
     } else if (mode === "check") {
-      message = [h("p", { class: "big-emoji" }, "💪"), h("h2", {}, "تقریباً!"), h("p", {}, "تھوڑی اور مشق، پھر دوبارہ جانچ۔ · A bit more practice, then try again.")];
+      message = [h("p", { class: "big-emoji" }, "💪"), h("h2", {}, t("تقریباً!", "Almost!")), h("p", {}, t("تھوڑی اور مشق، پھر دوبارہ جانچ۔", "A bit more practice, then try again."))];
     } else {
-      message = [h("p", { class: "big-emoji" }, "⭐".repeat(Math.max(1, stars))), h("h2", {}, `${summary.correct} / ${summary.total} صحیح`),
-        summary.readyForCheck ? h("p", { class: "alert ok" }, "اگلی بار مہارت کی جانچ ہوگی! · Ready for the mastery check next time.") : h("p", {}, "بہت اچھے! مشق جاری رکھیں۔ · Keep practising.")];
+      message = [
+        h("p", { class: "big-emoji" }, "⭐".repeat(Math.max(1, stars))),
+        h("h2", {}, `${summary.correct} / ${summary.total} ${t("صحیح", "correct")}`),
+        summary.readyForCheck
+          ? h("p", { class: "alert ok" }, t("اگلی بار مہارت کی جانچ ہوگی!", "Ready for the mastery check next time!"))
+          : h("p", {}, t("بہت اچھے! مشق جاری رکھیں۔", "Well done! Keep practising.")),
+      ];
     }
-    if (summary.relearn) message.push(h("p", { class: "alert" }, `دوبارہ سیکھنی ہے: ${summary.relearn.map((s) => g.skills[s].name_ur).join("، ")}`));
+    if (summary.relearn) message.push(h("p", { class: "alert" }, `${t("دوبارہ سیکھنی ہے", "Needs relearning")}: ${summary.relearn.map((s) => skillLabel(g.skills[s])).join(sep)}`));
     main.replaceChildren(
-      header(child.name, "Done", `#/child/${childId}`),
+      title("Done"),
       h("section", { class: "card center" }, ...message,
         h("div", { class: "row-actions center" },
-          h("button", { class: "btn", onclick: () => { location.hash = `#/practice/${childId}/${domain}?r=${Date.now()}`; } }, "دوبارہ مشق · Practise again"),
-          h("a", { class: "btn ghost", href: `#/child/${childId}` }, "نتیجہ دیکھیں · View progress")))
+          h("button", { class: "btn again", onclick: () => { location.hash = `#/practice/${childId}/${domain}?r=${Date.now()}`; } }, t("دوبارہ مشق", "Practise again")),
+          h("a", { class: "btn ghost", href: home }, t("نتیجہ دیکھیں", "View progress"))))
     );
   };
 
@@ -142,7 +160,15 @@ export async function practiceScreen(childId, domain) {
   return main;
 }
 
-const PRAISE = ["شاباش! 🌟", "بہت خوب! 👏", "زبردست! ✨", "بالکل صحیح! ✅", "واہ! 🎉"];
+// Read-aloud marking buttons have Urdu labels in the item; translate them for the English UI.
+function optionText(o) {
+  if (state.lang === "en" && o.text_en) return o.text_en;
+  return o.text;
+}
+
+const PRAISE_UR = ["شاباش! 🌟", "بہت خوب! 👏", "زبردست! ✨", "بالکل صحیح! ✅", "واہ! 🎉"];
+const PRAISE_EN = ["Well done! 🌟", "Great! 👏", "Excellent! ✨", "Exactly right! ✅", "Wow! 🎉"];
 function praise() {
-  return PRAISE[Math.floor(Math.random() * PRAISE.length)];
+  const k = Math.floor(Math.random() * PRAISE_UR.length);
+  return state.lang === "en" ? PRAISE_EN[k] : PRAISE_UR[k];
 }

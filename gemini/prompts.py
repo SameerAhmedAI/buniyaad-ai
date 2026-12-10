@@ -1,4 +1,5 @@
-"""Prompt templates. Instructions are in English; all teacher- and child-facing output is in simple Urdu."""
+"""Prompt templates. Instructions are in English. Teacher-facing output comes in both simple Urdu and English
+(the app has a language switch); children's reading content (stories) is Urdu only."""
 
 import json
 
@@ -21,16 +22,19 @@ A teacher has a group of {group_size} children from Class {class_level}. Their e
 Suggest exactly 3 short classroom activities (10-15 minutes each) to teach this skill to this group.
 Each activity must need only chalk, board, paper, or everyday objects.
 
+Write every field in both simple Urdu and plain English (same meaning, same number of steps).
 Return JSON only, in this shape:
 {{
   "skill_id": "{skill['id']}",
   "activities": [
     {{
       "title_ur": "short title in simple Urdu",
+      "title_en": "the same title in English",
       "steps_ur": ["step 1 in simple Urdu", "step 2", "step 3"],
+      "steps_en": ["step 1 in English", "step 2", "step 3"],
       "materials_ur": "materials in Urdu",
-      "minutes": 10,
-      "title_en": "short English title for the dashboard"
+      "materials_en": "materials in English",
+      "minutes": 10
     }}
   ]
 }}"""
@@ -40,12 +44,12 @@ def summary_prompt(child_name: str, child_class: int, mastered: list, gaps: list
     who = "the class teacher" if audience == "teacher" else "the child's parents (who may have little schooling)"
     return f"""{SYSTEM_CONTEXT}
 
-Write a short note in simple Urdu for {who} about {child_name}, a Class {child_class} child.
+Write a short note for {who} about {child_name}, a Class {child_class} child, in simple Urdu AND in plain English.
 - Skills mastered: {', '.join(mastered) or 'none yet'}
 - Skills to work on next (earliest first): {', '.join(gaps) or 'none, on track'}
 
 Rules: 3-4 sentences, warm and encouraging, no jargon, one concrete thing to practice this week.
-Return JSON only: {{"summary_ur": "...", "practice_tip_ur": "..."}}"""
+Return JSON only: {{"summary_ur": "...", "practice_tip_ur": "...", "summary_en": "...", "practice_tip_en": "..."}}"""
 
 
 def question_generation_prompt(skill: dict, examples: list, n: int) -> str:
@@ -56,14 +60,17 @@ Create {n} new assessment items for this skill:
 - Skill: {skill['name_en']} ({skill['name_ur']}), expected by Class {skill['expected_class']}
 - ASER level: {skill['aser_level']}
 
-Items are shown on a teacher's phone; the child answers aloud and the teacher marks correct or incorrect.
-Match the difficulty and format of these existing items exactly:
+Items are shown on a phone and the child answers on screen: "choice" items have exactly 4 options (one correct,
+three based on common mistakes such as look-alike letters or reversed digits), "number" items are typed on a
+number pad, "read_aloud" items are marked by a listener. helper_* text is read aloud by an adult.
+Match the format, fields and difficulty of these existing items exactly:
 {ex}
 
 Rules: simple, common Urdu words children in Pakistan know; culturally familiar names and objects;
 no item may repeat an example; numbers use Western digits (0-9).
 
-Return JSON only: {{"items": [{{"type": "...", "instruction_ur": "...", "stimulus": "...", "answer": "..."}}]}}"""
+Return JSON only: {{"items": [{{"format": "...", "instruction_ur": "...", "instruction_en": "...", "stimulus": "...", "options": ["...", "...", "...", "..."], "answer": "..."}}]}}
+Include helper_ur / helper_en / text only when the examples use them."""
 
 
 def reading_score_prompt(expected_text: str) -> str:

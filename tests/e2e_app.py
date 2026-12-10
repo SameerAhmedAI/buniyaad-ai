@@ -10,10 +10,11 @@ group page, and that everything still loads with the network switched off.
 """
 
 import argparse
-import re
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+
+from tests.helpers import answer_item, current_skill, set_lang, set_role
 
 BASE = "http://localhost:8000/app/"
 # Simulated children: skills each one has mastered
@@ -27,11 +28,10 @@ KIDS = {
 def run_diagnostic(page, mastered):
     asked = 0
     while "#/diagnose/" in page.url:
-        label = page.locator(".progress .muted").inner_text(timeout=5000)
-        sid = re.search(r"\((\w+)\)", label).group(1)
-        page.click(".btn.yes" if sid in mastered else ".btn.no")
+        before = page.locator(".progress").inner_text(timeout=5000)
+        answer_item(page, current_skill(page) in mastered)
         asked += 1
-        page.wait_for_timeout(60)
+        page.wait_for_function(f"() => !location.hash.startsWith('#/diagnose/') || (document.querySelector('.progress') && document.querySelector('.progress').innerText !== {before!r})", timeout=5000)
         assert asked < 60, "diagnostic did not finish"
     return asked
 
@@ -51,7 +51,13 @@ def main():
         page = ctx.new_page()
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.goto(BASE)
+        page.goto(BASE + "#/welcome")
+        page.wait_for_selector(".role-card")
+        # These checks use Urdu and English text, so run in bilingual mode, as the teacher
+        set_lang(page, "both")
+        set_role(page, "teacher")
+        page.goto(BASE + "#/")
+        page.reload()
         page.wait_for_selector(".add-child")
 
         for name, (cls, _) in KIDS.items():
@@ -63,7 +69,7 @@ def main():
         for name, (_, mastered) in KIDS.items():
             page.goto(BASE + "#/")
             page.locator(".child-row", has_text=name).locator(".btn").click()
-            page.wait_for_selector(".stimulus")
+            page.wait_for_selector(".instruction")
             if shots and name == "Ayesha":
                 page.screenshot(path=str(shots / "1_diagnostic.png"))
             n = run_diagnostic(page, mastered)
@@ -140,6 +146,39 @@ def main():
         assert "آف لائن" in page.locator(".topbar .status").inner_text()
         print("Offline reload OK")
         ctx.set_offline(False)
+
+        # ---- English mode -------------------------------------------------------------------
+        set_lang(page, "en")
+        page.goto(BASE + "#/")
+        page.reload()
+        page.wait_for_selector(".add-child")
+        assert page.evaluate("document.documentElement.dir") == "ltr"
+        nav_text = page.locator(".bottomnav").inner_text()
+        assert all(w in nav_text for w in ("Dashboard", "Class", "Settings")), nav_text
+        page.locator(".child-row", has_text="Ali").locator(".btn").click()
+        page.wait_for_selector(".instruction")
+        instr = page.locator(".instruction").inner_text()
+        assert not any("\u0600" <= ch <= "\u06ff" for ch in instr), f"instruction should be English: {instr}"
+        page.goto(BASE + "#/dashboard")
+        page.locator("a.group").first.click()
+        page.wait_for_selector("text=1. With objects")
+        if shots:
+            page.screenshot(path=str(shots / "11_english_group.png"), full_page=True)
+        page.goto(BASE + "#/")
+        page.locator(".child-row", has_text="Fatima").locator(".child-main").click()
+        page.locator(".practice-buttons a").first.click()
+        page.click("text=Start ▶")
+        page.wait_for_selector(".option")
+        prompt = page.locator(".instruction").inner_text()
+        assert not any("\u0600" <= ch <= "\u06ff" for ch in prompt), f"prompt should be English: {prompt}"
+        if shots:
+            page.screenshot(path=str(shots / "12_english_practice.png"))
+        # top-bar button cycles English -> Urdu
+        page.click(".langbtn")
+        page.wait_for_function("document.documentElement.dir === 'rtl'")
+        print("English mode OK")
+        set_lang(page, "both")
+        page.reload()
 
         # ---- Phase 4: demo class -------------------------------------------------------------
         page.goto(BASE + "#/settings")

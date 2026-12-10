@@ -2,6 +2,7 @@
 
 import { h, bi, header, skillName, toast } from "../ui.js";
 import { addChild, listChildren, latestDiagnostic } from "../data.js";
+import { t } from "../i18n.js";
 
 export async function homeScreen() {
   const kids = await listChildren();
@@ -15,24 +16,24 @@ export async function homeScreen() {
           "a",
           { href: `#/child/${c.id}`, class: "child-main" },
           h("strong", {}, c.name),
-          h("span", { class: "muted" }, ` · جماعت ${c.cls}`),
+          h("span", { class: "muted" }, ` · ${t("جماعت", "Class")} ${c.cls}`),
           h(
             "div",
             { class: "gaps" },
             d
               ? d.result.root_gaps.length
                 ? d.result.root_gaps.slice(0, 3).map((s) => h("span", { class: "chip gap small" }, skillName(s)))
-                : h("span", { class: "chip mastered small" }, "سب آتا ہے")
-              : h("span", { class: "chip unknown small" }, "جانچ باقی ہے · Not tested")
+                : h("span", { class: "chip mastered small" }, t("سب آتا ہے", "On track"))
+              : h("span", { class: "chip unknown small" }, t("جانچ باقی ہے", "Not tested"))
           )
         ),
-        h("a", { class: "btn small", href: `#/diagnose/${c.id}` }, d ? "دوبارہ جانچ" : "جانچ شروع")
+        h("a", { class: "btn small", href: `#/diagnose/${c.id}` }, d ? t("دوبارہ جانچ", "Re-test") : t("جانچ شروع", "Start test"))
       );
     })
   );
 
-  const name = h("input", { type: "text", placeholder: "بچے کا نام · Child's name", required: true, maxlength: 40 });
-  const cls = h("select", {}, [1, 2, 3, 4, 5].map((n) => h("option", { value: n }, `جماعت ${n}`)));
+  const name = h("input", { type: "text", placeholder: t("بچے کا نام", "Child's name"), required: true, maxlength: 40 });
+  const cls = h("select", {}, [1, 2, 3, 4, 5].map((n) => h("option", { value: n }, `${t("جماعت", "Class")} ${n}`)));
   const form = h(
     "form",
     {
@@ -41,14 +42,14 @@ export async function homeScreen() {
         e.preventDefault();
         if (!name.value.trim()) return;
         await addChild(name.value, cls.value);
-        toast("بچہ شامل ہو گیا");
+        toast(t("بچہ شامل ہو گیا", "Child added"));
         location.hash = "#/";
         window.dispatchEvent(new HashChangeEvent("hashchange"));
       },
     },
     name,
     cls,
-    h("button", { class: "btn", type: "submit" }, "شامل کریں · Add")
+    h("button", { class: "btn", type: "submit" }, t("شامل کریں", "Add"))
   );
 
   return h(
@@ -60,7 +61,7 @@ export async function homeScreen() {
       "section",
       { class: "card" },
       bi(`بچے (${kids.length})`, `Children (${kids.length})`, "section-title"),
-      kids.length ? h("ul", { class: "child-list" }, rows) : h("p", { class: "muted" }, "ابھی کوئی بچہ شامل نہیں۔ اوپر سے شامل کریں یا ترتیبات میں ڈیمو کلاس لوڈ کریں۔")
+      kids.length ? h("ul", { class: "child-list" }, rows) : h("p", { class: "muted" }, t("ابھی کوئی بچہ شامل نہیں۔ اوپر سے شامل کریں یا ترتیبات میں ڈیمو کلاس لوڈ کریں۔", "No children yet. Add one above, or load the demo class in Settings."))
     )
   );
 }

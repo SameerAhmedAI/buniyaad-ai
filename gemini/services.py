@@ -50,12 +50,20 @@ def score_reading(audio_bytes: bytes, mime_type: str, expected_text: str):
 def generate_questions(skill_id: str, n: int = 10):
     g = load_graph()
     _, by_skill = load_items()
-    examples = [
-        {k: it[k] for k in ("type", "instruction_ur", "stimulus", "answer")}
-        for it in by_skill.get(skill_id, [])
-    ]
+    fields = ("format", "instruction_ur", "instruction_en", "helper_ur", "helper_en", "text", "stimulus", "options", "answer")
+    examples = [{k: it[k] for k in fields if k in it} for it in by_skill.get(skill_id, [])]
     data = client.generate_json(question_generation_prompt(g.skills[skill_id], examples, n), temperature=0.8, use_cache=False)
-    items = data.get("items", [])
+    items = []
+    for it in data.get("items", []):
+        fmt = it.get("format")
+        if fmt == "choice" and (len(it.get("options", [])) != 4 or it.get("answer") not in it.get("options", [])):
+            continue  # drop malformed choice items
+        if fmt not in ("choice", "number", "read_aloud"):
+            continue
+        it["guess"] = {"choice": 0.25, "number": 0.02}.get(fmt)
+        if it["guess"] is None:
+            it.pop("guess")
+        items.append(it)
     for i, it in enumerate(items, 1):
         it["id"] = f"{skill_id}-G{i:02d}"
         it["skill_id"] = skill_id

@@ -1,10 +1,11 @@
 // Child result: skill map, root gaps, history.
 
-import { h, bi, header, legend, skillMap, skillName } from "../ui.js";
+import { h, bi, header, skillMap, skillName } from "../ui.js";
 import { db } from "../db.js";
 import { state } from "../state.js";
 import { diagnosticsFor, gradesBehind, statusFn } from "../data.js";
 import { primaryGaps } from "../engine/grouping.js";
+import { t, domainLabel } from "../i18n.js";
 
 export async function childScreen(childId) {
   const child = await db.get("children", childId);
@@ -18,7 +19,7 @@ export async function childScreen(childId) {
 
   const content = [];
   if (!r) {
-    content.push(h("section", { class: "card" }, h("p", {}, "ابھی جانچ نہیں ہوئی۔ · Not tested yet."), h("a", { class: "btn", href: `#/diagnose/${child.id}` }, "جانچ شروع کریں · Start diagnostic")));
+    content.push(h("section", { class: "card" }, h("p", {}, t("ابھی جانچ نہیں ہوئی۔", "Not tested yet.")), h("a", { class: "btn", href: `#/diagnose/${child.id}` }, t("جانچ شروع کریں", "Start diagnostic"))));
   } else {
     const primary = primaryGaps(g, r.root_gaps);
     const behind = gradesBehind(child, r);
@@ -35,19 +36,19 @@ export async function childScreen(childId) {
           stat(r.items_used, "سوالات", "Items used"),
           prev ? stat(`+${gained.length}`, "نئی مہارتیں", "New since last") : null
         ),
-        behind >= 2 ? h("p", { class: "alert" }, `⚠ تقریباً ${behind} جماعت پیچھے · About ${behind} grades behind`) : null,
-        h("h3", {}, "سب سے پہلے یہ سکھائیں · Teach this first"),
+        behind >= 2 ? h("p", { class: "alert" }, t(`⚠ تقریباً ${behind} جماعت پیچھے`, `⚠ About ${behind} grades behind`)) : null,
+        h("h3", {}, t("سب سے پہلے یہ سکھائیں", "Teach this first")),
         h(
           "ul",
           { class: "first-gaps" },
           Object.entries(primary).map(([d, s]) =>
-            h("li", {}, h("span", { class: "chip gap" }, skillName(s)), h("span", { class: "muted" }, ` ${g.raw.domains[d].name_ur} · ${g.skills[s].name_en}`))
+            h("li", {}, h("span", { class: "chip gap" }, skillName(s)), h("span", { class: "muted" }, ` ${domainLabel(g.raw.domains[d])}`))
           ),
-          Object.keys(primary).length ? null : h("li", {}, "سب مہارتیں آتی ہیں 🎉 · On track")
+          Object.keys(primary).length ? null : h("li", {}, t("سب مہارتیں آتی ہیں 🎉", "On track"))
         ),
         h("div", { class: "row-actions" }, ...childActions(child, r))
       ),
-      h("section", { class: "card" }, bi("مہارتوں کا نقشہ", "Skill map", "section-title"), legend(), skillMap(statusFn(r), { highlight: Object.values(primary) }))
+      h("section", { class: "card" }, bi("مہارتوں کا نقشہ", "Skill map", "section-title"), skillMap(statusFn(r), { highlight: Object.values(primary) }))
     );
   }
   for (const fn of childCardHooks) {
@@ -66,12 +67,12 @@ export async function childScreen(childId) {
           diags
             .slice()
             .reverse()
-            .map((d) => h("li", {}, new Date(d.date).toLocaleDateString("en-GB"), " · ", `${d.result.mastered.length}/${g.ids.length} مہارتیں`, " · ", `${d.result.items_used} سوالات`))
+            .map((d) => h("li", {}, new Date(d.date).toLocaleDateString("en-GB"), " · ", `${d.result.mastered.length}/${g.ids.length} ${t("مہارتیں", "skills")}`, " · ", `${d.result.items_used} ${t("سوالات", "items")}`))
         )
       )
     );
   }
-  return h("main", {}, header(child.name, `Class ${child.cls}`, "#/"), ...content);
+  return h("main", {}, header(child.name, `${child.name} · Class ${child.cls}`, "#/"), ...content);
 }
 
 // Extension points used by later phases:
@@ -80,7 +81,7 @@ export const childCardHooks = []; // async (child, result) -> element: extra car
 export const childResultHooks = []; // async (child, result) -> result: e.g. merge practice mastery
 function childActions(child, result) {
   return [
-    h("a", { class: "btn ghost", href: `#/diagnose/${child.id}` }, "دوبارہ جانچ · Re-test"),
+    h("a", { class: "btn ghost", href: `#/diagnose/${child.id}` }, t("دوبارہ جانچ", "Re-test")),
     ...childActionHooks.map((fn) => fn(child, result)).filter(Boolean),
   ];
 }

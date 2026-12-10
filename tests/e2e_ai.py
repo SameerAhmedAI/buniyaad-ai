@@ -12,6 +12,8 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from tests.helpers import answer_item, current_skill, set_lang, set_role
+
 BASE = "http://localhost:8000/app/"
 
 
@@ -33,7 +35,13 @@ def main():
         page = ctx.new_page()
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.goto(BASE)
+        page.goto(BASE + "#/welcome")
+        page.wait_for_selector(".role-card")
+        # These checks use Urdu and English text, so run in bilingual mode, as the teacher
+        set_lang(page, "both")
+        set_role(page, "teacher")
+        page.goto(BASE + "#/")
+        page.reload()
         page.wait_for_selector(".add-child")
         assert "AI" in page.locator(".topbar .status").inner_text(), "server should report Gemini (fake) available"
 
@@ -41,9 +49,9 @@ def main():
         page.select_option(".add-child select", "2")
         page.click(".add-child button")
         page.locator(".child-row", has_text="Zara").locator(".btn").click()
-        page.wait_for_selector(".stimulus")
+        page.wait_for_selector(".instruction")
 
-        # Answer until a read-aloud item shows the recorder, then record it
+        # Answer until the read-aloud story item shows the recorder, then record it
         recorded = False
         for _ in range(40):
             if "#/diagnose/" not in page.url:
@@ -61,9 +69,11 @@ def main():
                 recorded = True
                 print("Read-aloud scoring OK (auto-marked from AI score)")
                 continue
-            label = page.locator(".progress").inner_text()
-            page.click(".btn.no" if "(N" in label else ".btn.yes")  # create a numeracy gap so a group exists
-            page.wait_for_timeout(60)
+            before = page.locator(".progress").inner_text()
+            sid = current_skill(page)
+            # numeracy wrong (creates a group); reading right except comprehension, so the story item gets asked
+            answer_item(page, not sid.startswith("N") and sid != "R6")
+            page.wait_for_function(f"() => !location.hash.startsWith('#/diagnose/') || (document.querySelector('.progress') && document.querySelector('.progress').innerText !== {before!r})", timeout=5000)
         assert recorded, "no read-aloud item with recorder appeared"
         page.wait_for_selector(".skillmap")
 

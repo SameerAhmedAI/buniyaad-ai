@@ -47,7 +47,8 @@ class AdaptiveDiagnostic:
     def record(self, item_id: str, correct: bool):
         sid = self.items[item_id]["skill_id"]
         p = get_params(self.params, sid)
-        self.posterior[sid] = update_posterior(self.posterior[sid], bool(correct), p["p_slip"], p["p_guess"])
+        guess = self.items[item_id].get("guess", p["p_guess"])  # e.g. 0.25 for a 4-option choice
+        self.posterior[sid] = update_posterior(self.posterior[sid], bool(correct), p["p_slip"], guess)
         self.asked[sid].append(item_id)
         self.n_items += 1
         if self.status[sid] is None:
